@@ -46,15 +46,17 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 
 | Regra | No portfólio | Onde |
 |---|---|---|
-| Cor (1, 2, 3) | Neutros frios tingidos de violeta. Mais escuro `#0f0f14`, mais claro `#fcfcfe`. | `src/shared/styles/tokens.css` |
-| Contraste (5, 4) | Uma cor de destaque (`primaria`) para CTA, aba ativa e rótulos de seção. O verde `disponivel` só no status. | tokens |
+| Cor (1, 2, 3) | Neutros frios tingidos de violeta. Mais escuro `#0f0f16`, mais claro `#fcfcfe`. | `src/shared/styles/tokens.css` |
+| Ritmo da página | Seções alternam entre a **faixa** (índigo/violeta: hero, processo, contato, rodapé) e o fundo neutro. A troca de fundo já é o divisor: sem linha extra entre elas (regra 13). | `bg-faixa`, `Secao tom="faixa"` |
+| Contraste (5, 4) | Uma cor de destaque (`primaria`) no fundo neutro e `faixa-suave` na faixa. O verde `disponivel` só em status. | tokens |
+| Títulos | Sempre em duas cores: a segunda parte leva o destaque. | `TituloDuplo` |
 | Profundidade (9, 11, 12, 7) | Só borda + brilho, sem sombras nos dois temas. `superficie` é mais clara que `fundo`. | `bg-superficie border-borda` |
 | Cantos (14) | Cartão `rounded-3xl` (24) com `p-2` (8) → imagem `rounded-2xl` (16). | `CartaoDeProjeto` |
 | Espaço (18, 21) | `gap-2/4/6/8/12`, seção com `py-24`. Cartão com `p-6`/`p-8`, itens dentro com `gap-4` ou menos. | classes do Tailwind |
 | Grid (19) | `lg:grid-cols-12` no hero, sobre e contato (7 + 5, 6 + 6). | |
 | Texto (24, 25, 26) | Corpo 16px, `text-lg` nos parágrafos de abertura, `max-w-[60ch]`. Títulos com `tracking-tight`; rótulos `uppercase tracking-wider`. | `Secao` |
-| Fontes (27) | Space Grotesk nos títulos, Inter no corpo. Ambas hospedadas no próprio site. | `@fontsource-variable/*` |
-| Botão (28) | `px-6 py-3`; abas `px-4 py-2`. Um botão preenchido por bloco. | `Botao` |
+| Fontes (27) | Outfit (negrito) nos títulos, Inter no corpo. Ambas hospedadas no próprio site. | `@fontsource-variable/*` |
+| Botão (28) | `px-6 py-3`, sempre em pílula. Um preenchido por bloco; o resto em contorno. Na faixa, as variantes `claro`. | `Botao` |
 | Ícone (8) | `size-4 opacity-70` ao lado de texto. | |
 | Fundo complexo (23) | A mancha de luz do hero fica atrás de texto simples. | `Hero` |
 
@@ -62,13 +64,17 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 
 - Toda animação respeita "reduzir movimento" (`MotionConfig reducedMotion="user"` e `motion-reduce:`).
 - Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
-- Nada pisca nem se move sozinho, exceto o ponto de "disponível".
+- Abertura com o monograma `<lh/>` por 1,8s, com botão "Pular". Não aparece com movimento reduzido.
+- Ao entrar na tela, o título de cada seção mostra por 1,6s o contorno do inspetor do navegador (`Inspecionar`).
+- A barra de build no rodapé da tela avança a cada seção vista (`BarraDeBuild`).
+- Os cartões do hero flutuam devagar; a fita de palavras rola. Os dois param com movimento reduzido.
 
 ## Exceções, e por quê
 
 - **14px** (`text-sm`) em rótulos, etiquetas, datas e stack: são apoio, o corpo continua em 16px.
 - **Mancha de luz** (`bg-brilho`) no hero: decoração atrás de tudo, não indica profundidade.
-- **Fonte mono** no cartão de código do hero: é o sistema, não uma terceira fonte da marca.
+- **Fonte mono** nos elementos de "ferramenta de dev" (terminal, barra de build, pastas): é a do sistema, não uma terceira fonte da marca.
+- **Rotação** leve na foto, no post-it e na fita: decoração, para quebrar a grade sem desalinhar o conteúdo.
 
 ## Checklist
 

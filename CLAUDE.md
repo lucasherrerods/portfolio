@@ -1,6 +1,6 @@
 # portfolio
 
-Portfólio pessoal: uma página só, com hero, projetos, sobre, trajetória e contato. Inspirado no formato de https://moraeslais.github.io/ (seções curtas, projetos em abas, "como eu trabalho", contato com disponibilidade), com identidade própria de dev.
+Portfólio pessoal: uma página só. Inspirado no formato de https://moraeslais.github.io/ (faixas coloridas alternando com seções neutras, títulos em duas cores, projetos por grupo, "como eu trabalho", contato com disponibilidade). Onde ela usa metáforas de Figma, aqui são de dev: monograma `<lh/>`, contorno do inspetor, barra de build, terminal e pastas.
 
 ## Stack
 - React 19 + TypeScript + Vite
@@ -26,8 +26,8 @@ src/
     styles/           tokens de cor, fonte e base (tokens.css)
     tema/             tema claro/escuro
     perfil/           dados pessoais (nome, links, e-mail) num lugar só
-    ui/               componentes base: Botao, Secao, Container, Etiqueta, Revelar
-  modules/<nome>/     uma pasta por seção: layout, hero, projects, about, journey, contact
+    ui/               componentes base: Botao, Secao, TituloDuplo, Pilula, Faixa, Inspecionar, Revelar, Container
+  modules/<nome>/     uma pasta por seção: intro, layout, hero, projects, process, about, journey, extras, contact
     index.ts          API pública do módulo
     dados.ts          conteúdo da seção
 docs/design.md        regras visuais

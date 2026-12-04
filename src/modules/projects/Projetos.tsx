@@ -1,41 +1,43 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
-import { Secao } from '../../shared'
+import { Container, Pilula, Revelar } from '../../shared'
 import { CartaoDeProjeto } from './CartaoDeProjeto'
 import { grupos, projetos } from './dados'
 import { filtrarProjetos } from './filtrarProjetos'
-import type { Grupo } from './tipos'
+
+// Um projeto aparece só no primeiro grupo em que entra, para não repetir cartão.
+function semRepetir() {
+  const vistos = new Set<string>()
+  return grupos.map((g) => {
+    const lista = filtrarProjetos(projetos, g.id).filter((p) => !vistos.has(p.slug))
+    lista.forEach((p) => vistos.add(p.slug))
+    return { ...g, lista }
+  })
+}
 
 export function Projetos() {
-  const [grupo, setGrupo] = useState<Grupo>('destaques')
-  const lista = filtrarProjetos(projetos, grupo)
-
   return (
-    <Secao id="projetos" rotulo="Projetos" titulo="Coisas que eu construí" descricao="Do jogo multijogador ao painel financeiro, separados pelo que cada um mostra.">
-      <div role="tablist" aria-label="Grupos de projetos" className="mb-8 inline-flex gap-1 rounded-full border border-borda bg-superficie p-1">
-        {grupos.map((g) => (
-          <button
-            key={g.id}
-            role="tab"
-            aria-selected={grupo === g.id}
-            onClick={() => setGrupo(g.id)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-              grupo === g.id ? 'bg-primaria text-primaria-texto' : 'text-texto-suave hover:text-texto'
-            }`}
-          >
-            {g.nome}
-          </button>
+    <section id="projetos" aria-label="Projetos" className="py-24">
+      <Container className="space-y-24">
+        {semRepetir().map((g, i) => (
+          <div key={g.id} className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <header className="lg:sticky lg:top-24">
+                <Pilula>{String(i + 1).padStart(2, '0')} · {g.nome}</Pilula>
+                <h2 className="mt-4 font-display text-3xl font-bold tracking-tight">{g.titulo}</h2>
+                <p className="mt-2 max-w-[40ch] text-texto-suave">{g.descricao}</p>
+              </header>
+            </div>
+            <ul className={`grid gap-6 lg:col-span-8 ${i === 0 ? '' : 'md:grid-cols-2'}`}>
+              {g.lista.map((p, j) => (
+                <li key={p.slug}>
+                  <Revelar atraso={j * 0.05}>
+                    <CartaoDeProjeto projeto={p} grande={i === 0} />
+                  </Revelar>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </div>
-      <motion.ul layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {lista.map((p) => (
-            <motion.li key={p.slug} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-              <CartaoDeProjeto projeto={p} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
-    </Secao>
+      </Container>
+    </section>
   )
 }

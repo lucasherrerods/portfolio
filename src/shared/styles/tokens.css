@@ -1,12 +1,13 @@
 @import 'tailwindcss';
 
 /*
-  Neutros frios levemente tingidos de violeta, sem preto e branco puros.
-  Elevação por brilho e borda, sem sombras, nos dois temas.
+  Neutros frios tingidos de violeta, sem preto e branco puros.
+  "Faixa" é o fundo de destaque (hero, processo, contato, rodapé), alternando com o fundo neutro.
+  Profundidade só por brilho e borda, sem sombras.
 */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Outfit Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 
   --color-fundo: #f6f6f9;
   --color-superficie: #fcfcfe;
@@ -17,7 +18,15 @@
   --color-primaria-texto: #f6f6f9;
   --color-primaria-suave: #e7e3fb;
   --color-disponivel: #1f8a5c;
-  --color-brilho: color-mix(in oklab, var(--color-primaria) 16%, transparent);
+
+  --color-faixa: #3f31b8;
+  --color-faixa-escura: #2f2490;
+  --color-faixa-superficie: #4a3cc2;
+  --color-faixa-borda: #6658d4;
+  --color-faixa-texto: #f4f3fc;
+  --color-faixa-suave: #c9c2ff;
+  --color-faixa-apagado: #b9b3e8;
+  --color-faixa-disponivel: #7ff0bd;
 }
 
 @layer base {
@@ -27,20 +36,27 @@
 
   :root[data-tema='escuro'] {
     color-scheme: dark;
-    --color-fundo: #0f0f14;
-    --color-superficie: #18181f;
-    --color-borda: #2b2b36;
-    --color-texto: #ededf3;
-    --color-texto-suave: #9d9dab;
+    --color-fundo: #0f0f16;
+    --color-superficie: #18172a;
+    --color-borda: #2c2a45;
+    --color-texto: #ededf5;
+    --color-texto-suave: #9d9bb3;
     --color-primaria: #b3a8ff;
-    --color-primaria-texto: #0f0f14;
-    --color-primaria-suave: #221f38;
+    --color-primaria-texto: #0f0f16;
+    --color-primaria-suave: #232042;
     --color-disponivel: #4fd39a;
-    --color-brilho: color-mix(in oklab, var(--color-primaria) 14%, transparent);
+
+    --color-faixa: #231c5e;
+    --color-faixa-escura: #1a1548;
+    --color-faixa-superficie: #2c246c;
+    --color-faixa-borda: #423891;
+    --color-faixa-texto: #f1f0fa;
+    --color-faixa-suave: #b9adff;
+    --color-faixa-apagado: #a39fc9;
   }
 
   html {
-    scroll-padding-top: 96px;
+    scroll-padding-top: 80px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -51,6 +67,7 @@
 
   body {
     @apply bg-fundo font-sans text-texto antialiased;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -60,5 +77,11 @@
   :focus-visible {
     outline: 2px solid var(--color-primaria);
     outline-offset: 3px;
+  }
+
+  @keyframes rolar {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }

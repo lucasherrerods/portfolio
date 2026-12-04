@@ -1,60 +1,71 @@
-import { ArrowDown, Mail } from 'lucide-react'
+import { ArrowDown, Check } from 'lucide-react'
 import { motion } from 'motion/react'
-import { Botao, Etiqueta, perfil } from '../../shared'
+import { Botao, Container, Pilula, TituloDuplo, perfil } from '../../shared'
 
-const destaques = ['React + TypeScript', '.NET / C#', 'Arquitetura limpa', 'TDD']
+const chips = ['React + TypeScript', '.NET / C#', 'Arquitetura limpa', 'TDD']
+const checklist = ['testes', 'build', 'deploy']
+
+const flutuar = (atraso: number) => ({
+  animate: { y: [0, -8, 0] },
+  transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' as const, delay: atraso },
+})
 
 export function Hero() {
   return (
-    <section className="relative grid gap-12 pb-24 pt-40 lg:grid-cols-12 lg:items-center">
-      <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-brilho blur-3xl" />
-      <motion.div className="lg:col-span-7" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <p className="text-sm font-medium uppercase tracking-wider text-texto-suave">
-          {perfil.cargo} · {perfil.local}
-        </p>
-        <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-          Oi, eu sou o {perfil.nome}.<br />
-          <span className="text-primaria">Construo produtos de ponta a ponta.</span>
-        </h1>
-        <p className="mt-6 max-w-[60ch] text-lg text-texto-suave">{perfil.resumo}</p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Botao href="#projetos" icone={<ArrowDown />}>Ver projetos</Botao>
-          <Botao href="#contato" variante="secundario" icone={<Mail />}>Falar comigo</Botao>
-        </div>
-      </motion.div>
-
-      <motion.aside
-        className="lg:col-span-5"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.15 }}
-        aria-label="Resumo"
-      >
-        {/* Cartão no formato de editor: a "personalidade" de dev, como o frame do Figma na referência. */}
-        <div className="rounded-3xl border border-borda bg-superficie p-2 font-mono text-sm">
-          <div className="flex items-center gap-2 px-4 py-3 text-texto-suave">
-            <span className="size-3 rounded-full bg-borda" />
-            <span className="size-3 rounded-full bg-borda" />
-            <span className="size-3 rounded-full bg-borda" />
-            <span className="ml-2">lucas.ts</span>
+    <section className="overflow-hidden bg-faixa pb-24 pt-32 text-faixa-texto">
+      <Container className="grid items-center gap-16 lg:grid-cols-12">
+        <motion.div className="lg:col-span-7" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+          <Pilula tom="faixa">{perfil.cargo} · React + .NET · {perfil.local}</Pilula>
+          <TituloDuplo como="h1" inicio={`Oi, eu sou o`} destaque={`${perfil.nome}.`} tom="faixa" quebra className="mt-6 text-6xl sm:text-7xl" />
+          <p className="mt-4 font-display text-2xl font-semibold">{perfil.chamada}</p>
+          <p className="mt-6 flex max-w-[60ch] flex-wrap items-baseline gap-x-3 gap-y-2 text-lg text-faixa-apagado">
+            <span className="inline-flex items-center gap-2 rounded-full border border-faixa-borda px-3 py-1 text-xs font-semibold uppercase tracking-wider text-faixa-texto">
+              <span className="size-2 rounded-full bg-faixa-disponivel" /> Agora
+            </span>
+            {perfil.agora}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Botao variante="claro" href="#projetos" icone={<ArrowDown />}>Ver meus projetos</Botao>
+            <Botao variante="claro-contorno" href="#contato">Falar comigo</Botao>
           </div>
-          <pre className="overflow-x-auto rounded-2xl bg-fundo p-6 leading-7">
-            <code>
-              <span className="text-primaria">const</span> lucas = {'{'}
-              {'\n'}  stack: [<span className="text-disponivel">'react'</span>, <span className="text-disponivel">'ts'</span>, <span className="text-disponivel">'.net'</span>],
-              {'\n'}  foco: <span className="text-disponivel">'produto + código limpo'</span>,
-              {'\n'}  testes: <span className="text-primaria">true</span>,
-              {'\n'}  disponivel: <span className="text-primaria">{String(perfil.disponivel)}</span>,
-              {'\n'}{'}'}
-            </code>
-          </pre>
-        </div>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {destaques.map((d) => (
-            <li key={d}><Etiqueta>{d}</Etiqueta></li>
-          ))}
-        </ul>
-      </motion.aside>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {chips.map((c) => (
+              <li key={c}><Pilula tom="faixa">{c}</Pilula></li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.div
+          aria-hidden
+          className="relative mx-auto aspect-square w-full max-w-md lg:col-span-5"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+        >
+          <div className="absolute inset-[8%] rounded-full bg-faixa-superficie" />
+          <div className="absolute inset-[22%] overflow-hidden rounded-full border-4 border-faixa-borda">
+            <img src={perfil.foto} alt="" className="size-full object-cover" />
+          </div>
+
+          <motion.div {...flutuar(0)} className="absolute right-0 top-[6%] rounded-2xl rounded-bl-sm bg-faixa-texto px-4 py-3 text-sm font-medium text-faixa-escura">
+            oi! esse sou eu 👋
+          </motion.div>
+
+          <motion.div {...flutuar(1)} className="absolute bottom-[10%] left-0 rounded-2xl border border-faixa-borda bg-faixa-escura p-4 font-mono text-sm">
+            <p className="text-faixa-apagado">$ npm run deploy</p>
+            <p className="mt-1 text-faixa-disponivel">✓ pronto em 1.2s</p>
+          </motion.div>
+
+          <motion.div {...flutuar(2)} className="absolute bottom-[26%] right-0 rotate-3 rounded-xl bg-primaria-suave p-4 text-sm text-texto">
+            <p className="font-semibold">todo.md</p>
+            <ul className="mt-2 space-y-1">
+              {checklist.map((c) => (
+                <li key={c} className="flex items-center gap-2"><Check className="size-4 text-disponivel" /> {c}</li>
+              ))}
+            </ul>
+          </motion.div>
+        </motion.div>
+      </Container>
     </section>
   )
 }
