@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/*
+  Neutros frios levemente tingidos de violeta, sem preto e branco puros.
+  Elevação por brilho e borda, sem sombras, nos dois temas.
+*/
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-fundo: #f6f6f9;
+  --color-superficie: #fcfcfe;
+  --color-borda: #dcdce6;
+  --color-texto: #18181f;
+  --color-texto-suave: #5d5d6b;
+  --color-primaria: #5b48d9;
+  --color-primaria-texto: #f6f6f9;
+  --color-primaria-suave: #e7e3fb;
+  --color-disponivel: #1f8a5c;
+  --color-brilho: color-mix(in oklab, var(--color-primaria) 16%, transparent);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-tema='escuro'] {
+    color-scheme: dark;
+    --color-fundo: #0f0f14;
+    --color-superficie: #18181f;
+    --color-borda: #2b2b36;
+    --color-texto: #ededf3;
+    --color-texto-suave: #9d9dab;
+    --color-primaria: #b3a8ff;
+    --color-primaria-texto: #0f0f14;
+    --color-primaria-suave: #221f38;
+    --color-disponivel: #4fd39a;
+    --color-brilho: color-mix(in oklab, var(--color-primaria) 14%, transparent);
+  }
+
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-fundo font-sans text-texto antialiased;
+  }
+
+  ::selection {
+    background: var(--color-primaria-suave);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primaria);
+    outline-offset: 3px;
+  }
+}

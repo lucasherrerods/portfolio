@@ -1,0 +1,83 @@
+# Design
+
+Regras visuais do portfólio. Baseadas em "Visual design rules you can safely follow every time", de Anthony Hobday (https://anthonyhobday.com/sideprojects/saferules/).
+
+Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, e anote o motivo em "Exceções". Sem motivo, siga.
+
+## As 28 regras
+
+### Cor
+1. **Sem preto e branco puros.** Use quase-preto e quase-branco.
+2. **Sature os neutros.** Um toque da cor principal nos cinzas (saturação HSB abaixo de ~5%).
+3. **Uma temperatura só.** Neutros quentes ou frios, nunca os dois.
+4. **Cores da paleta com brilhos distintos**, para não disputarem atenção.
+5. **Alto contraste no que importa** (botões, conteúdo). Estrutura e sombras com o menor contraste possível.
+6. **Container perto do fundo:** diferença de brilho HSB de até 12% no escuro e até 7% no claro.
+7. **O que está mais perto é mais claro**, nos dois temas.
+8. **Ícone ao lado de texto com menos contraste** (opacidade menor), porque pesa mais que a letra.
+
+### Bordas e profundidade
+9. **A borda contrasta com o container e com o fundo:** no escuro, mais clara que os dois; no claro, mais escura.
+10. **Blur da sombra = 2 × deslocamento Y.** Quanto mais perto, menor a opacidade.
+11. **Sem sombras no tema escuro.** Elevação por brilho.
+12. **Uma técnica de profundidade só**, usada sempre.
+13. **Nunca dois divisores rígidos juntos** (troca de fundo, borda de container, linha).
+14. **Cantos aninhados:** raio interno = raio externo − espaço entre eles.
+
+### Layout e espaçamento
+15. **Seja deliberado:** todo espaço, tamanho, cor e alinhamento tem um motivo explicável.
+16. **Tudo alinhado com alguma coisa.**
+17. **Alinhamento óptico vence o matemático** quando a forma engana o olho.
+18. **Escala de medidas:** múltiplos de 4/8.
+19. **Grid de 12 colunas** quando houver grid horizontal.
+20. **Meça o espaço entre pontos de alto contraste**, não entre bordas invisíveis.
+21. **Padding externo ≥ espaço interno** entre os elementos do container.
+22. **Peso visual em triângulo:** o elemento mais pesado primeiro, na borda de fora.
+23. **Fundo complexo pede frente simples**, e vice-versa.
+
+### Texto e componentes
+24. **Corpo com 16px ou mais.**
+25. **Linha com ~70 caracteres** (60 a 80).
+26. **Texto grande com tracking e entrelinha menores; texto pequeno com maiores.**
+27. **No máximo duas fontes.**
+28. **Botão com padding horizontal = 2 × vertical.**
+
+## Como valem aqui
+
+| Regra | No portfólio | Onde |
+|---|---|---|
+| Cor (1, 2, 3) | Neutros frios tingidos de violeta. Mais escuro `#0f0f14`, mais claro `#fcfcfe`. | `src/shared/styles/tokens.css` |
+| Contraste (5, 4) | Uma cor de destaque (`primaria`) para CTA, aba ativa e rótulos de seção. O verde `disponivel` só no status. | tokens |
+| Profundidade (9, 11, 12, 7) | Só borda + brilho, sem sombras nos dois temas. `superficie` é mais clara que `fundo`. | `bg-superficie border-borda` |
+| Cantos (14) | Cartão `rounded-3xl` (24) com `p-2` (8) → imagem `rounded-2xl` (16). | `CartaoDeProjeto` |
+| Espaço (18, 21) | `gap-2/4/6/8/12`, seção com `py-24`. Cartão com `p-6`/`p-8`, itens dentro com `gap-4` ou menos. | classes do Tailwind |
+| Grid (19) | `lg:grid-cols-12` no hero, sobre e contato (7 + 5, 6 + 6). | |
+| Texto (24, 25, 26) | Corpo 16px, `text-lg` nos parágrafos de abertura, `max-w-[60ch]`. Títulos com `tracking-tight`; rótulos `uppercase tracking-wider`. | `Secao` |
+| Fontes (27) | Space Grotesk nos títulos, Inter no corpo. Ambas hospedadas no próprio site. | `@fontsource-variable/*` |
+| Botão (28) | `px-6 py-3`; abas `px-4 py-2`. Um botão preenchido por bloco. | `Botao` |
+| Ícone (8) | `size-4 opacity-70` ao lado de texto. | |
+| Fundo complexo (23) | A mancha de luz do hero fica atrás de texto simples. | `Hero` |
+
+## Movimento
+
+- Toda animação respeita "reduzir movimento" (`MotionConfig reducedMotion="user"` e `motion-reduce:`).
+- Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
+- Nada pisca nem se move sozinho, exceto o ponto de "disponível".
+
+## Exceções, e por quê
+
+- **14px** (`text-sm`) em rótulos, etiquetas, datas e stack: são apoio, o corpo continua em 16px.
+- **Mancha de luz** (`bg-brilho`) no hero: decoração atrás de tudo, não indica profundidade.
+- **Fonte mono** no cartão de código do hero: é o sistema, não uma terceira fonte da marca.
+
+## Checklist
+
+- [ ] Sem `#000`/`#fff`; cores só dos tokens
+- [ ] Medidas na escala de 4/8
+- [ ] Corpo ≥ 16px, ~60–70ch, no máximo 2 fontes
+- [ ] Botões `y : x = 1 : 2`
+- [ ] Só borda e brilho como profundidade
+- [ ] Raios aninhados `interno = externo − gap`
+- [ ] Nunca dois divisores rígidos juntos
+- [ ] Ícones junto ao texto com contraste reduzido
+- [ ] Testado nos dois temas, no celular e com "reduzir movimento"

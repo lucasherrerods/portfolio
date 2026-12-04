@@ -1,0 +1,1 @@
+export { Trajetoria } from './Trajetoria'
