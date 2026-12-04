@@ -64,8 +64,9 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 
 - Toda animação respeita "reduzir movimento" (`MotionConfig reducedMotion="user"` e `motion-reduce:`).
 - Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
-- Abertura com o monograma `<lh/>` por 1,8s, com botão "Pular". Não aparece com movimento reduzido.
-- Ao entrar na tela, o título de cada seção mostra por 1,6s o contorno do inspetor do navegador (`Inspecionar`).
+- Abertura com emojis em sequência (💻 → ☕ → ⚡ → 🚀), cada um entrando com mola e uma barra de progresso; o foguete sai voando junto com a cortina. Botão "Pular". Não aparece com movimento reduzido.
+- **Seleção antes de aparecer** (`Selecionar`): um cursor com nome (entender, testar, construir, entregar) entra, arrasta uma caixa de seleção do tamanho do bloco, com alças nos cantos e a medida `L × A`, e só então o conteúdo aparece. Vale para títulos de seção e cartões. Com movimento reduzido, o conteúdo aparece direto.
+- Os cursores usam `--color-cursor-1…4`, iguais nos dois temas, com brilhos distintos (regra 4).
 - A barra de build no rodapé da tela avança a cada seção vista (`BarraDeBuild`).
 - Os cartões do hero flutuam devagar; a fita de palavras rola. Os dois param com movimento reduzido.
 

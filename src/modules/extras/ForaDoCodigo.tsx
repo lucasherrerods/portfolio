@@ -1,7 +1,7 @@
 import { Folder, FolderOpen } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
-import { Secao, perfil } from '../../shared'
+import { Secao, Selecionar, perfil } from '../../shared'
 import { pastas } from './dados'
 
 export function ForaDoCodigo() {
@@ -31,7 +31,8 @@ export function ForaDoCodigo() {
             )
           })}
         </ul>
-        <div className="overflow-hidden rounded-2xl border border-borda bg-superficie lg:col-span-7">
+        <Selecionar indice={2} atraso={0.2} className="lg:col-span-7">
+        <div className="overflow-hidden rounded-2xl border border-borda bg-superficie">
           <div className="flex items-center gap-2 bg-faixa px-4 py-3 font-mono text-sm text-faixa-texto">
             <span className="size-3 rounded-full bg-faixa-borda" />
             <span className="size-3 rounded-full bg-faixa-borda" />
@@ -49,6 +50,7 @@ export function ForaDoCodigo() {
             </AnimatePresence>
           </div>
         </div>
+        </Selecionar>
       </div>
     </Secao>
   )

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Container } from './Container'
-import { Inspecionar } from './Inspecionar'
-import { Revelar } from './Revelar'
+import { Selecionar } from './Selecionar'
 import { TituloDuplo } from './TituloDuplo'
 
 type Props = {
@@ -22,19 +21,17 @@ export function Secao({ id, titulo, descricao, tom = 'base', acao, children }: P
       className={`py-24 ${faixa ? 'bg-faixa text-faixa-texto' : ''}`}
     >
       <Container>
-        <Revelar>
-          <header className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <header className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[60ch]">
-              <Inspecionar rotulo={`section#${id}`}>
+              <Selecionar className="inline-block">
                 <TituloDuplo id={`${id}-titulo`} inicio={titulo[0]} destaque={titulo[1]} tom={tom} className="text-4xl sm:text-5xl" />
-              </Inspecionar>
+              </Selecionar>
               {descricao && (
                 <p className={`mt-4 ${faixa ? 'text-faixa-apagado' : 'text-texto-suave'}`}>{descricao}</p>
               )}
             </div>
             {acao}
           </header>
-        </Revelar>
         {children}
       </Container>
     </section>

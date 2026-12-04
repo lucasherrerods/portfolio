@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import { useState } from 'react'
-import { Botao, Container, Revelar, TituloDuplo, perfil } from '../../shared'
+import { Botao, Container, Revelar, Selecionar, TituloDuplo, perfil } from '../../shared'
 
 export function Contato() {
   const [copiado, setCopiado] = useState(false)
@@ -48,7 +48,7 @@ export function Contato() {
           </div>
         </Revelar>
 
-        <Revelar atraso={0.1} className="lg:col-span-6">
+        <Selecionar indice={3} atraso={0.3} className="lg:col-span-6">
           <div className="rounded-3xl border border-faixa-borda bg-faixa-escura p-6 sm:p-8">
             {perfil.email && (
               <>
@@ -81,7 +81,7 @@ export function Contato() {
               ))}
             </dl>
           </div>
-        </Revelar>
+        </Selecionar>
       </Container>
     </section>
   )
