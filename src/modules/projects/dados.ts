@@ -2,15 +2,16 @@ import type { Grupo, Projeto } from './tipos'
 
 const gh = (repo: string) => `https://github.com/lucasherrerods/${repo}`
 
-export const grupos: { id: Grupo; nome: string }[] = [
-  { id: 'destaques', nome: 'Destaques' },
-  { id: 'full-stack', nome: 'Full stack' },
-  { id: 'estudos', nome: 'Estudos' },
+export const grupos: { id: Grupo; nome: string; titulo: string; descricao: string }[] = [
+  { id: 'destaques', nome: 'Destaques', titulo: 'Produtos no ar', descricao: 'Projetos completos, publicados e usados por gente de verdade.' },
+  { id: 'full-stack', nome: 'Full stack', titulo: 'Do banco à tela', descricao: 'API, regras de negócio e interface no mesmo projeto.' },
+  { id: 'estudos', nome: 'Estudos', titulo: 'Base e prática', descricao: 'Onde aprendi a linguagem, o framework ou o padrão da vez.' },
 ]
 
 export const projetos: Projeto[] = [
   {
     slug: 'riffrush',
+    chamada: 'Pega a guitarra. Chama a galera.',
     nome: 'Riff Rush',
     categoria: 'Jogo · desktop + web',
     resumo: 'Jogo de ritmo com multijogador local e online para até 4 pessoas, em que o celular vira o controle.',
@@ -23,11 +24,12 @@ export const projetos: Projeto[] = [
   },
   {
     slug: 'hds-finance',
+    chamada: 'Extrato vira fechamento do mês.',
     nome: 'hds-finance',
     categoria: 'Fintech · pessoal',
     resumo: 'Transforma extratos bancários em fechamento mensal com painel e PDF, sem guardar dados de quem testa.',
     grupos: ['destaques', 'full-stack'],
-    stack: ['.NET 9', 'React', 'TypeScript', 'Postgres', 'QuestPDF'],
+    stack: ['.NET', 'React', 'TypeScript', 'PostgreSQL', 'QuestPDF'],
     papel: 'Autor',
     ano: 2026,
     repositorio: gh('hds-finance'),
@@ -35,6 +37,7 @@ export const projetos: Projeto[] = [
   },
   {
     slug: 'micro-saas',
+    chamada: 'Um SaaS pequeno, do zero.',
     nome: 'Micro SaaS',
     categoria: 'SaaS · TypeScript',
     resumo: 'Base de um micro SaaS em TypeScript. TODO: descrever o problema que resolve.',
@@ -46,17 +49,19 @@ export const projetos: Projeto[] = [
   },
   {
     slug: 'controle-estacionamento',
+    chamada: 'Vagas, tempo e valor em tempo real.',
     nome: 'Controle de Estacionamento',
     categoria: 'Full stack · gestão',
     resumo: 'Entrada e saída de veículos, vagas livres, tempo de permanência e cálculo do valor a pagar.',
     grupos: ['full-stack'],
-    stack: ['C#', 'ASP.NET Core', 'MySQL', 'React', 'TypeScript', 'Tailwind'],
+    stack: ['C#', 'ASP.NET Core', 'MySQL', 'React', 'TypeScript', 'Tailwind CSS'],
     papel: 'Autor',
     ano: 2026,
     repositorio: gh('controle-estacionamento'),
   },
   {
     slug: 'help-desk',
+    chamada: 'Chamados do início ao fim.',
     nome: 'Help Desk',
     categoria: 'API · suporte',
     resumo: 'API REST para o ciclo de vida de chamados de suporte, com EF Core e documentação no Swagger.',
@@ -68,6 +73,7 @@ export const projetos: Projeto[] = [
   },
   {
     slug: 'hds-co',
+    chamada: 'Catálogo e carrinho.',
     nome: 'hds.co',
     categoria: 'E-commerce',
     resumo: 'Loja virtual simples com catálogo e carrinho.',
@@ -80,6 +86,7 @@ export const projetos: Projeto[] = [
   },
   {
     slug: 'bank-system',
+    chamada: 'POO na prática.',
     nome: 'Bank System',
     categoria: 'Java · POO',
     resumo: 'Sistema bancário para praticar a linguagem Java e os conceitos de orientação a objetos.',

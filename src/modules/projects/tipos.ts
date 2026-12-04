@@ -4,6 +4,7 @@ export type Projeto = {
   slug: string
   nome: string
   categoria: string
+  chamada: string
   resumo: string
   grupos: Grupo[]
   stack: string[]

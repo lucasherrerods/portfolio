@@ -1,0 +1,1 @@
+export { ComoTrabalho } from './ComoTrabalho'
