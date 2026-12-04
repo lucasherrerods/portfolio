@@ -11,11 +11,11 @@ describe('filtrarProjetos', () => {
     projeto('a', 2024, ['estudos']),
     projeto('b', 2026, ['destaques', 'estudos']),
     projeto('c', 2026, ['estudos']),
-    projeto('d', 2025, ['full-stack']),
+    projeto('d', 2025, ['destaques']),
   ]
 
   it('mantém só os projetos do grupo', () => {
-    expect(filtrarProjetos(lista, 'full-stack').map((p) => p.slug)).toEqual(['d'])
+    expect(filtrarProjetos(lista, 'destaques').map((p) => p.slug)).toEqual(['b', 'd'])
   })
 
   it('ordena do mais recente, sem mudar a ordem dentro do mesmo ano', () => {

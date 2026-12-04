@@ -1,6 +1,6 @@
 import { Box } from 'lucide-react'
 import {
-  siClaude, siCloudflareworkers, siCss, siDotnet, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql,
+  siClaude, siCloudflareworkers, siCss, siDotnet, siFirebase, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql,
   siNodedotjs, siOpenjdk, siPostgresql, siPostman, siReact, siRust, siSpring, siTailwindcss, siTauri,
   siTypescript, siVercel, siVite,
 } from 'simple-icons'
@@ -10,7 +10,7 @@ const icones: Record<string, { path: string }> = {
   'C#': siDotnet, '.NET': siDotnet, 'C# e .NET': siDotnet, 'ASP.NET Core': siDotnet, 'EF Core': siDotnet,
   'Node.js': siNodedotjs, Java: siOpenjdk, Spring: siSpring, PostgreSQL: siPostgresql, MySQL: siMysql,
   MongoDB: siMongodb, Rust: siRust, Tauri: siTauri, 'Cloudflare Workers': siCloudflareworkers, Vite: siVite,
-  HTML: siHtml5, CSS: siCss, Git: siGit, GitHub: siGithub, Postman: siPostman, Vercel: siVercel, Claude: siClaude,
+  HTML: siHtml5, CSS: siCss, Git: siGit, GitHub: siGithub, Postman: siPostman, Vercel: siVercel, Claude: siClaude, Firebase: siFirebase,
 }
 
 // Ícone da tecnologia pelo nome; sem ícone conhecido, uma caixa genérica.

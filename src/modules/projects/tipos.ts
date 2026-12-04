@@ -1,4 +1,4 @@
-export type Grupo = 'destaques' | 'full-stack' | 'estudos'
+export type Grupo = 'destaques' | 'estudos'
 
 export type Projeto = {
   slug: string
