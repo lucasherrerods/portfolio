@@ -64,8 +64,11 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 
 - Toda animação respeita "reduzir movimento" (`MotionConfig reducedMotion="user"` e `motion-reduce:`).
 - Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
-- Abertura com emojis em sequência (💻 → ☕ → ⚡ → 🚀), cada um entrando com mola e uma barra de progresso; o foguete sai voando junto com a cortina. Botão "Pular". Não aparece com movimento reduzido.
+- **Abertura com mate** (`MateDeAbertura`): só o tabuleiro, grande e sem moldura, sobre o fundo do site. Nada de título, legenda ou frase. Toca o fim da Partida do Século (Byrne × Fischer, 1956), o mate em 3, de 39…Ce2+ até 41…Tc2#, visto pelas pretas. As casas do lance acendem e os cavalos saltam em arco. No mate, a casa do rei fica vermelha e o rei tomba; um instante depois, o próprio tabuleiro se desfaz em onda a partir do rei, casa por casa, e o site aparece por trás. Único texto: "Pular", discreto no canto. Não aparece com movimento reduzido. Cada lance é conferido em `mate.test.ts`.
 - **Seleção antes de aparecer** (`Selecionar`): um cursor com nome (entender, testar, construir, entregar) entra, arrasta uma caixa de seleção do tamanho do bloco, com alças nos cantos e a medida `L × A`, e só então o conteúdo aparece. Vale para títulos de seção e cartões. Com movimento reduzido, o conteúdo aparece direto.
+- **Xadrez** (`modules/chess`): na pasta `xadrez` de "Fora do código", aberta por padrão, o tabuleiro reproduz a Partida da Ópera (Morphy, 1858), um lance a cada 1,1s, com as peças deslizando e as casas do último lance destacadas. Só anda enquanto está na tela; no fim, espera e recomeça. Com movimento reduzido, mostra a posição final parada. Casas e peças usam `--color-casa-*` e `--color-peca-*`.
+- **Cursor de foco** (`CursorFoco`): colchetes nos quatro cantos seguem o mouse e abraçam o link ou botão embaixo dele. Só com mouse; o cursor do sistema continua. Usa `mix-blend-difference` para aparecer em qualquer fundo.
+- **Nome em retícula** no fim do rodapé: o nome gigante preenchido por pontos, cortado pela borda.
 - Os cursores usam `--color-cursor-1…4`, iguais nos dois temas, com brilhos distintos (regra 4).
 - A barra de build no rodapé da tela avança a cada seção vista (`BarraDeBuild`).
 - Os cartões do hero flutuam devagar; a fita de palavras rola. Os dois param com movimento reduzido.

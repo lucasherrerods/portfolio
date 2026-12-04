@@ -27,6 +27,14 @@
   --color-cursor-4: #f07aa8;
   --color-cursor-texto: #14121f;
 
+  /* Tabuleiro de xadrez: casas em tons da faixa, iguais nos dois temas. */
+  --color-casa-clara: #d9d3ff;
+  --color-casa-escura: #6f5fd6;
+  --color-casa-lance: #f5b83d;
+  --color-casa-mate: #e5484d;
+  --color-peca-branca: #fbfaff;
+  --color-peca-preta: #17142b;
+
   --color-faixa: #3f31b8;
   --color-faixa-escura: #2f2490;
   --color-faixa-superficie: #4a3cc2;

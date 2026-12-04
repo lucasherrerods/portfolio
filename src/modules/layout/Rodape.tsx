@@ -10,7 +10,7 @@ export function Rodape() {
   ].filter((c): c is { nome: string; href: string } => Boolean(c))
 
   return (
-    <footer className="bg-faixa-escura pb-32 pt-16 text-faixa-texto">
+    <footer className="overflow-hidden bg-faixa-escura pt-16 text-faixa-texto">
       <Container>
         <div className="grid gap-12 sm:grid-cols-12">
           <div className="sm:col-span-5">
@@ -42,6 +42,19 @@ export function Rodape() {
           </a>
         </div>
       </Container>
+      {/* Nome gigante em retícula de pontos, cortado pela borda de baixo. */}
+      <p
+        aria-hidden
+        className="mt-16 select-none overflow-hidden text-center font-display text-[22vw] font-bold leading-[0.8] tracking-tighter text-transparent"
+        style={{
+          backgroundImage: 'radial-gradient(circle, var(--color-faixa-suave) 38%, transparent 42%)',
+          backgroundSize: '7px 7px',
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+        }}
+      >
+        {perfil.nome.toLowerCase()}
+      </p>
     </footer>
   )
 }

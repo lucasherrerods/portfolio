@@ -4,7 +4,7 @@ import { ForaDoCodigo } from '../modules/extras'
 import { Hero } from '../modules/hero'
 import { Abertura } from '../modules/intro'
 import { Trajetoria } from '../modules/journey'
-import { BarraDeBuild, Cabecalho, Rodape } from '../modules/layout'
+import { BarraDeBuild, Cabecalho, CursorFoco, Rodape } from '../modules/layout'
 import { ComoTrabalho } from '../modules/process'
 import { Projetos } from '../modules/projects'
 import { Faixa } from '../shared'
@@ -27,6 +27,7 @@ export function App() {
       </main>
       <Rodape />
       <BarraDeBuild />
+      <CursorFoco />
     </>
   )
 }

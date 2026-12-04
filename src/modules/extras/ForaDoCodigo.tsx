@@ -2,16 +2,17 @@ import { Folder, FolderOpen } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { Secao, Selecionar, perfil } from '../../shared'
+import { Tabuleiro } from '../chess'
 import { pastas } from './dados'
 
 export function ForaDoCodigo() {
-  const [aberta, setAberta] = useState<string | null>(null)
+  const [aberta, setAberta] = useState<string | null>('xadrez')
   const pasta = pastas.find((p) => p.nome === aberta)
 
   return (
     <Secao id="fora" titulo={['Fora do', 'código']} descricao="Clica numa pasta para me conhecer um pouco melhor.">
       <div className="grid gap-12 lg:grid-cols-12">
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-5">
+        <ul className="grid content-start grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-5">
           {pastas.map((p) => {
             const ativa = p.nome === aberta
             const Icone = ativa ? FolderOpen : Folder
@@ -46,6 +47,7 @@ export function ForaDoCodigo() {
                 <p className="mx-auto mt-2 max-w-[44ch] text-texto-suave">
                   {pasta?.texto ?? `${pastas.length} pastas sobre quem eu sou quando não estou programando.`}
                 </p>
+                {pasta?.xadrez && <div className="mt-8"><Tabuleiro /></div>}
               </motion.div>
             </AnimatePresence>
           </div>
