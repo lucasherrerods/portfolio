@@ -4,9 +4,9 @@ import { mateDaAbertura } from './dados'
 import { aplicarLance, casaParaXY, montarPosicao } from './partida'
 import { ATRASO_DA_ONDA, Casas, corDoLance, distancia, estiloDaPeca, simbolos } from './visual'
 
-const INICIO = 700
-const POR_LANCE = 480
-const SEGURA_O_MATE = 1100
+const INICIO = 400
+const POR_LANCE = 340
+const SEGURA_O_MATE = 750
 const DURACAO_DA_ONDA = 8 * ATRASO_DA_ONDA + 0.4
 
 const { inicio, lances, perspectiva, titulo, jogadores, local } = mateDaAbertura

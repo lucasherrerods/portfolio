@@ -11,7 +11,8 @@ export const perfil = {
   modelo: 'Remoto, híbrido ou presencial em SP',
   idiomas: 'Português', // TODO: outros idiomas
   disponivel: true,
-  foto: 'https://github.com/lucasherrerods.png',
+  foto: '/foto.webp',
+  fotoCasual: 'https://github.com/lucasherrerods.png',
   github: 'https://github.com/lucasherrerods',
   linkedin: '', // TODO: URL do LinkedIn
   email: '', // TODO: e-mail público de contato

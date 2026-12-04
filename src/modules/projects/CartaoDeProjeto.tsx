@@ -1,14 +1,10 @@
 import { ArrowRight, FolderGit2 } from 'lucide-react'
+import { IconeDaTech } from '../../shared'
 import { Capa } from './Capa'
 import type { Projeto } from './tipos'
 
 export function CartaoDeProjeto({ projeto, grande }: { projeto: Projeto; grande?: boolean }) {
   const principal = projeto.site ?? projeto.repositorio
-  const meta = [
-    ['Papel', projeto.papel],
-    ['Ano', String(projeto.ano)],
-    ['Stack', projeto.stack.slice(0, 2).join(', ')],
-  ]
   return (
     <article className="group relative flex h-full flex-col rounded-3xl border border-borda bg-superficie p-2 transition hover:border-primaria">
       {/* Raio interno = 24 − 8 = 16 (regra 14). */}
@@ -21,14 +17,13 @@ export function CartaoDeProjeto({ projeto, grande }: { projeto: Projeto; grande?
           </a>
         </h3>
         <p className="mt-2 max-w-[60ch] text-texto-suave">{projeto.resumo}</p>
-        <dl className="mt-6 grid grid-cols-3 gap-4">
-          {meta.map(([rotulo, valor]) => (
-            <div key={rotulo}>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-texto-suave">{rotulo}</dt>
-              <dd className="mt-1 text-sm font-medium">{valor}</dd>
-            </div>
+        <ul aria-label="Stack" className="mt-6 flex flex-wrap gap-2">
+          {projeto.stack.map((t) => (
+            <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-borda px-3 py-1 text-xs font-medium text-texto-suave">
+              <IconeDaTech nome={t} className="size-3.5" /> {t}
+            </li>
           ))}
-        </dl>
+        </ul>
         <div className="mt-auto flex items-center gap-6 pt-6 text-sm font-medium">
           <span className="inline-flex items-center gap-1 text-primaria">
             {projeto.site ? 'Ver projeto' : 'Ver código'}

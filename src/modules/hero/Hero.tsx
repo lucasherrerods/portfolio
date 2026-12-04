@@ -19,9 +19,6 @@ export function Hero() {
           <TituloDuplo como="h1" inicio={`Oi, eu sou o`} destaque={`${perfil.nome}.`} tom="faixa" quebra className="mt-6 text-6xl sm:text-7xl" />
           <p className="mt-4 font-display text-2xl font-semibold">{perfil.chamada}</p>
           <p className="mt-6 flex max-w-[60ch] flex-wrap items-baseline gap-x-3 gap-y-2 text-lg text-faixa-apagado">
-            <span className="inline-flex items-center gap-2 rounded-full border border-faixa-borda px-3 py-1 text-xs font-semibold uppercase tracking-wider text-faixa-texto">
-              <span className="size-2 rounded-full bg-faixa-disponivel" /> Agora
-            </span>
             {perfil.agora}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -46,10 +43,6 @@ export function Hero() {
           <div className="absolute inset-[22%] overflow-hidden rounded-full border-4 border-faixa-borda">
             <img src={perfil.foto} alt="" className="size-full object-cover" />
           </div>
-
-          <motion.div {...flutuar(0)} className="absolute right-0 top-[6%] rounded-2xl rounded-bl-sm bg-faixa-texto px-4 py-3 text-sm font-medium text-faixa-escura">
-            oi! esse sou eu 👋
-          </motion.div>
 
           <motion.div {...flutuar(1)} className="absolute bottom-[10%] left-0 rounded-2xl border border-faixa-borda bg-faixa-escura p-4 font-mono text-sm">
             <p className="text-faixa-apagado">$ npm run deploy</p>

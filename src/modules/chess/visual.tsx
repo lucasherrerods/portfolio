@@ -25,7 +25,7 @@ type PropsDasCasas = {
   desfazerDe?: { x: number; y: number }
 }
 
-export const ATRASO_DA_ONDA = 0.045
+export const ATRASO_DA_ONDA = 0.03
 
 // Distância "de rei" entre duas casas: quantos passos de rei separam uma da outra.
 export const distancia = (a: { x: number; y: number }, b: { x: number; y: number }) =>
@@ -48,7 +48,7 @@ export function Casas({ destaques = {}, invertido = false, desfazerDe }: PropsDa
             animate={desfazerDe ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
             transition={
               desfazerDe
-                ? { duration: 0.35, ease: [0.6, 0, 0.8, 0.4], delay: distancia({ x, y }, desfazerDe) * ATRASO_DA_ONDA }
+                ? { duration: 0.28, ease: [0.6, 0, 0.8, 0.4], delay: distancia({ x, y }, desfazerDe) * ATRASO_DA_ONDA }
                 : { duration: 0 }
             }
           />

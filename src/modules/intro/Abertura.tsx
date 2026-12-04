@@ -14,7 +14,7 @@ export function Abertura() {
         <motion.div
           className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-fundo"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.35 }}
         >
           <MateDeAbertura aoTerminar={fechar} />
           <button
