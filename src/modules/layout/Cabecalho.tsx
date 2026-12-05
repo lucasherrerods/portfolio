@@ -15,7 +15,7 @@ export function Cabecalho() {
       <Container className="flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
           <span className="grid size-8 place-items-center rounded-lg bg-faixa-suave text-sm text-faixa-escura">{perfil.iniciais}</span>
-          {perfil.nome}
+          {perfil.nomeCompleto}
         </a>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm font-medium">

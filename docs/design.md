@@ -47,7 +47,7 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 | Regra | No portfólio | Onde |
 |---|---|---|
 | Cor (1, 2, 3) | Neutros frios tingidos de violeta. Mais escuro `#0f0f16`, mais claro `#fcfcfe`. | `src/shared/styles/tokens.css` |
-| Ritmo da página | Seções alternam entre a **faixa** (índigo/violeta: hero, processo, contato, rodapé) e o fundo neutro. A troca de fundo já é o divisor: sem linha extra entre elas (regra 13). | `bg-faixa`, `Secao tom="faixa"` |
+| Ritmo da página | Seções alternam entre a **faixa** (índigo/violeta: hero, contato, rodapé) e o fundo neutro. A troca de fundo já é o divisor: sem linha extra entre elas (regra 13). | `bg-faixa`, `Secao tom="faixa"` |
 | Contraste (5, 4) | Uma cor de destaque (`primaria`) no fundo neutro e `faixa-suave` na faixa. O verde `disponivel` só em status. | tokens |
 | Títulos | Sempre em duas cores: a segunda parte leva o destaque. | `TituloDuplo` |
 | Profundidade (9, 11, 12, 7) | Só borda + brilho, sem sombras nos dois temas. `superficie` é mais clara que `fundo`. | `bg-superficie border-borda` |
@@ -66,19 +66,19 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 - Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
 - **Abertura com mate** (`MateDeAbertura`): só o tabuleiro, grande e sem moldura, sobre o fundo do site. Nada de título, legenda ou frase. Toca o fim da Partida do Século (Byrne × Fischer, 1956), o mate em 3, de 39…Ce2+ até 41…Tc2#, visto pelas pretas. As casas do lance acendem e os cavalos saltam em arco. No mate, a casa do rei fica vermelha e o rei tomba; um instante depois, o próprio tabuleiro se desfaz em onda a partir do rei, casa por casa, e o site aparece por trás. Único texto: "Pular", discreto no canto. Não aparece com movimento reduzido. Cada lance é conferido em `mate.test.ts`.
 - **Seleção antes de aparecer** (`Selecionar`): um cursor com nome (entender, testar, construir, entregar) entra, arrasta uma caixa de seleção do tamanho do bloco, com alças nos cantos e a medida `L × A`, e só então o conteúdo aparece. Vale para títulos de seção e cartões. Com movimento reduzido, o conteúdo aparece direto.
-- **Xadrez** (`modules/chess`): na pasta `xadrez` de "Fora do código", aberta por padrão, o tabuleiro reproduz a Partida da Ópera (Morphy, 1858), um lance a cada 1,1s, com as peças deslizando e as casas do último lance destacadas. Só anda enquanto está na tela; no fim, espera e recomeça. Com movimento reduzido, mostra a posição final parada. Casas e peças usam `--color-casa-*` e `--color-peca-*`.
+- **Xadrez** (`modules/chess`): no fim da seção Sobre, o tabuleiro reproduz a Partida da Ópera (Morphy, 1858), um lance a cada 1,1s, com as peças deslizando e as casas do último lance destacadas. Só anda enquanto está na tela; no fim, espera e recomeça. Com movimento reduzido, mostra a posição final parada. Casas e peças usam `--color-casa-*` e `--color-peca-*`.
 - **Cursor de foco** (`CursorFoco`): colchetes nos quatro cantos seguem o mouse e abraçam o link ou botão embaixo dele. Só com mouse; o cursor do sistema continua. Usa `mix-blend-difference` para aparecer em qualquer fundo.
-- **Nome em retícula** no fim do rodapé: o nome gigante preenchido por pontos, cortado pela borda.
+- **Terminal** (`modules/terminal`): abre só com Ctrl+K, sem botão visível. Easter egg para quem descobrir.
 - Os cursores usam `--color-cursor-1…4`, iguais nos dois temas, com brilhos distintos (regra 4).
 - A barra de build no rodapé da tela avança a cada seção vista (`BarraDeBuild`).
-- Os cartões do hero flutuam devagar; a fita de palavras rola. Os dois param com movimento reduzido.
+- O cartão do hero flutua devagar e para com movimento reduzido.
 
 ## Exceções, e por quê
 
 - **14px** (`text-sm`) em rótulos, etiquetas, datas e stack: são apoio, o corpo continua em 16px.
 - **Mancha de luz** (`bg-brilho`) no hero: decoração atrás de tudo, não indica profundidade.
-- **Fonte mono** nos elementos de "ferramenta de dev" (terminal, barra de build, pastas): é a do sistema, não uma terceira fonte da marca.
-- **Rotação** leve na foto, no post-it e na fita: decoração, para quebrar a grade sem desalinhar o conteúdo.
+- **Fonte mono** nos elementos de "ferramenta de dev" (terminal, barra de build): é a do sistema, não uma terceira fonte da marca.
+- **Rotação** leve na foto e no post-it: decoração, para quebrar a grade sem desalinhar o conteúdo.
 
 ## Checklist
 

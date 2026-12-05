@@ -1,1 +1,0 @@
-export { ForaDoCodigo } from './ForaDoCodigo'
