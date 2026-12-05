@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, vi } from 'vitest'
+import { afterEach, beforeAll, vi } from 'vitest'
+import { i18n } from './shared/i18n/i18n'
+
+// Os testes leem os textos em português, qualquer que seja o idioma da máquina.
+beforeAll(() => i18n.changeLanguage('pt'))
 
 afterEach(cleanup)
 

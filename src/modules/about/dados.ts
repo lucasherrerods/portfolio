@@ -1,12 +1,13 @@
-export const habilidades: { nome: string }[] = [
-  { nome: 'C# e .NET' },
+// `chave` traduz o nome quando ele muda com o idioma.
+export const habilidades: { nome: string; chave?: string }[] = [
+  { nome: 'C# e .NET', chave: 'sobre.habilidades.csharp' },
   { nome: 'ASP.NET MVC' },
   { nome: 'SQL Server' },
   { nome: 'React' },
   { nome: 'TypeScript' },
   { nome: 'JavaScript' },
   { nome: 'Tailwind CSS' },
-  { nome: 'Sass' },
+  { nome: 'Hangfire' },
   { nome: 'EF Core' },
   { nome: 'Dapper' },
   { nome: 'Redis' },
@@ -17,13 +18,7 @@ export const habilidades: { nome: string }[] = [
   { nome: 'MySQL' },
   { nome: 'MongoDB' },
   { nome: 'Rust' },
-  { nome: 'Tauri' },
+  { nome: 'CI/CD' },
   { nome: 'Git' },
 ]
 
-export const praticas = ['TDD', 'Arquitetura hexagonal', 'APIs REST', 'Commits semânticos']
-
-export const paragrafos = [
-  'Sou desenvolvedor full stack na ControlXRM, onde construo funcionalidades, relatórios e integrações com C#, ASP.NET MVC, SQL Server e React.',
-  'Antes do desenvolvimento, trabalhei com sistemas de varejo e pagamentos, o que me deu base sólida em SQL, integrações e diagnóstico de problemas em produção.',
-]

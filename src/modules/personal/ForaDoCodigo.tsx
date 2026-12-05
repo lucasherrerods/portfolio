@@ -1,5 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Revelar, Secao } from '../../shared'
 import { PerfilXadrez } from '../chess'
@@ -11,20 +12,18 @@ import { girar } from './girar'
 const setaBotao = 'grid size-10 place-items-center rounded-full border border-borda text-texto-suave transition-colors hover:border-texto-suave hover:text-texto'
 
 export function ForaDoCodigo() {
+  const { t } = useTranslation()
   const [atual, setAtual] = useState(0)
-  const [direcao, setDirecao] = useState(1)
   const abaRefs = useRef<(HTMLButtonElement | null)[]>([])
   const aba = abas[atual]
 
   function ir(indice: number, foco = false) {
-    setDirecao(indice > atual ? 1 : -1)
     setAtual(indice)
     if (foco) abaRefs.current[indice]?.focus()
   }
 
   function passo(delta: number, foco = false) {
     const indice = girar(atual, delta, abas.length)
-    setDirecao(delta)
     setAtual(indice)
     if (foco) abaRefs.current[indice]?.focus()
   }
@@ -32,16 +31,16 @@ export function ForaDoCodigo() {
   return (
     <Secao
       id="pessoal"
-      titulo={['Fora do', 'código']}
+      titulo={t('pessoal.titulo', { returnObjects: true }) as [string, string]}
       acao={
         <div className="flex gap-2">
-          <button onClick={() => passo(-1)} aria-label="Anterior" className={setaBotao}><ChevronLeft className="size-5" /></button>
-          <button onClick={() => passo(1)} aria-label="Próximo" className={setaBotao}><ChevronRight className="size-5" /></button>
+          <button onClick={() => passo(-1)} aria-label={t('pessoal.anterior')} className={setaBotao}><ChevronLeft className="size-5" /></button>
+          <button onClick={() => passo(1)} aria-label={t('pessoal.proximo')} className={setaBotao}><ChevronRight className="size-5" /></button>
         </div>
       }
     >
       <Revelar>
-        <div role="tablist" aria-label="Interesses" className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label={t('pessoal.interesses')} className="flex flex-wrap gap-2">
           {abas.map((a, i) => {
             const ativa = i === atual
             const Icone = a.icone
@@ -63,31 +62,35 @@ export function ForaDoCodigo() {
                   ativa ? 'border-primaria bg-primaria-suave text-texto' : 'border-borda text-texto-suave hover:text-texto'
                 }`}
               >
-                <Icone className="size-4 opacity-70" aria-hidden /> {a.nome}
+                <Icone className="size-4 opacity-70" aria-hidden /> {t(`pessoal.abas.${a.id}.nome`)}
               </button>
             )
           })}
         </div>
 
-        <div id="painel-pessoal" role="tabpanel" aria-labelledby={`aba-${aba.id}`} className="relative mt-10 overflow-hidden">
-          <AnimatePresence mode="wait" custom={direcao} initial={false}>
-            <motion.div
-              key={aba.id}
-              custom={direcao}
-              initial={{ opacity: 0, x: 40 * direcao }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 * direcao }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="grid gap-12 lg:grid-cols-12"
-            >
-              <div className="space-y-4 text-lg text-texto-suave lg:col-span-5">
-                {aba.paragrafos.map((p) => <p key={p}>{p}</p>)}
-              </div>
-              <div className="lg:col-span-7">
-                <Cartao id={aba.id} />
-              </div>
-            </motion.div>
-          </AnimatePresence>
+        {/* Todos os painéis ficam na mesma célula da grade: a altura é a do maior e não muda ao trocar de aba. */}
+        <div id="painel-pessoal" role="tabpanel" aria-labelledby={`aba-${aba.id}`} className="mt-10 grid overflow-hidden">
+          {abas.map((a, i) => {
+            const ativa = i === atual
+            return (
+              <motion.div
+                key={a.id}
+                inert={!ativa}
+                aria-hidden={!ativa}
+                initial={false}
+                animate={{ opacity: ativa ? 1 : 0, x: ativa ? 0 : i < atual ? -40 : 40 }}
+                transition={{ duration: 0.3, ease: 'easeOut', delay: ativa ? 0.1 : 0 }}
+                className={`grid gap-12 [grid-area:1/1] lg:grid-cols-12 ${ativa ? '' : 'pointer-events-none'}`}
+              >
+                <div className="space-y-4 text-lg text-texto-suave lg:col-span-5">
+                  {(t(`pessoal.abas.${a.id}.paragrafos`, { returnObjects: true }) as string[]).map((p) => <p key={p}>{p}</p>)}
+                </div>
+                <div className="lg:col-span-7">
+                  <Cartao id={a.id} />
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
 
         <div className="mt-10 flex justify-center gap-2" aria-hidden>

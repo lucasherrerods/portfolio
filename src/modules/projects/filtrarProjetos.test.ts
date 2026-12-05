@@ -3,7 +3,7 @@ import { filtrarProjetos } from './filtrarProjetos'
 import type { Projeto } from './tipos'
 
 const projeto = (slug: string, ano: number, grupos: Projeto['grupos']): Projeto => ({
-  slug, nome: slug, chamada: '', categoria: '', resumo: '', stack: [], detalhes: [], destaques: [], papel: '', ano, grupos,
+  slug, nome: slug, stack: [], ano, grupos,
 })
 
 describe('filtrarProjetos', () => {

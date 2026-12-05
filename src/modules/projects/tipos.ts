@@ -1,17 +1,11 @@
 export type Grupo = 'destaques' | 'estudos'
 
+// Textos (chamada, categoria, papel, resumo, detalhes, destaques) em locales/ (projetos.itens.<slug>).
 export type Projeto = {
   slug: string
   nome: string
-  categoria: string
-  chamada: string
-  resumo: string
-  // Parágrafos e pontos que aparecem ao abrir "Como funciona".
-  detalhes: string[]
-  destaques: string[]
   grupos: Grupo[]
   stack: string[]
-  papel: string
   ano: number
   repositorio?: string
   site?: string

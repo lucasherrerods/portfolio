@@ -1,0 +1,229 @@
+{
+  "documento": { "titulo": "Lucas Herrero · Full stack developer" },
+  "perfil": {
+    "cargo": "Full stack developer",
+    "chamada": "I build web systems end to end, from the database to the interface.",
+    "agora": "I build features, handle integrations and maintain web systems in production.",
+    "local": "São Paulo, Brazil",
+    "fuso": "UTC−3 (Brasília)",
+    "modelo": "Remote, hybrid or on-site in São Paulo"
+  },
+  "cabecalho": {
+    "pular": "Skip to projects",
+    "voltarAoTopo": "{{nome}}, back to top",
+    "principal": "Main",
+    "menu": "Menu",
+    "temaClaro": "Use light theme",
+    "temaEscuro": "Use dark theme",
+    "baixarCv": "Download CV (PT)",
+    "idioma": "Language"
+  },
+  "nav": {
+    "projetos": "Projects",
+    "sobre": "About",
+    "trajetoria": "Experience",
+    "pessoal": "Off the code",
+    "contato": "Contact"
+  },
+  "build": {
+    "concluido": "build complete",
+    "compilando": "compiling · {{etapa}}"
+  },
+  "abertura": { "pular": "Skip" },
+  "cursores": ["understand", "test", "build", "ship"],
+  "hero": {
+    "saudacao": "Hi, I'm",
+    "verProjetos": "See my projects",
+    "falarComigo": "Get in touch"
+  },
+  "projetos": {
+    "rotulo": "Projects",
+    "grupos": {
+      "destaques": { "nome": "Highlights", "titulo": "Live products", "descricao": "Complete projects, published and used by real people." },
+      "estudos": { "nome": "Studies", "titulo": "Foundations and practice", "descricao": "Where I learned the language, framework or pattern of the moment." }
+    },
+    "verProjeto": "View project",
+    "verCodigo": "View code",
+    "codigo": "Code",
+    "comoFunciona": "How it works",
+    "fechar": "Close",
+    "destaques": "Highlights",
+    "itens": {
+      "riffrush": {
+        "chamada": "Grab the guitar. Call your friends.",
+        "categoria": "Game · desktop + web",
+        "papel": "Team of 4",
+        "resumo": "Rhythm game with single player and multiplayer for up to 4 people. Songs come from a community library, downloaded inside the app, or from any audio of your own, with notes generated automatically. The match engine is a Rust crate: it runs as WASM in the app and the API re-judges every replay with the same rules, which stops cheating.",
+        "detalhes": [
+          "Riff Rush is a rhythm game in the style of the plastic-guitar classics: notes scroll down the highway, you hit them on time, build combos, fill the multiplier and level up. It runs as a desktop app (Tauri) and in the browser, with keyboard or controller, and a band of 3D characters plays on stage reacting to your performance.",
+          "In single player, the library starts with songs bundled with the game and grows in three ways. You can search the Chorus Encore, the largest community chart library, right inside the app, preview a song and download it in one click. You can import .sng files or Clone Hero charts. And you can drop in any MP3 or video: the game analyzes the audio and generates the notes on its own, in four difficulties.",
+          "Besides Rock, there is Mania mode, with vertical keys and osu!mania beatmaps, searched and downloaded straight from public mirrors without going through our server. Each mode has its own library, leaderboard, XP and look, and a lever on the home screen switches between them.",
+          "To play together, up to 4 people fit: on the same computer, sharing keyboard and controllers; on the same network, through a Rust server embedded in the app; or online, through a Cloudflare Workers relay. You can also stream your match for friends to watch live.",
+          "To keep the leaderboard trustworthy, the engine that judges every note is a shared Rust crate: in the app it runs compiled to WASM and, when the match ends, the API (Rust/axum + PostgreSQL) re-judges the whole replay with the same rules. If the result doesn't match, the score doesn't count."
+        ],
+        "destaques": [
+          "Rock mode: 5 lanes, sustains, open notes, combo, multiplier and match modifiers",
+          "In-app search and download of Chorus Encore songs, with audio preview",
+          "Charts generated automatically from any imported audio or video",
+          "Mania mode with osu!mania beatmaps, per-map leaderboards and downloads from public mirrors",
+          "Playlists and marathons with the combined result of several songs",
+          "Google account, XP, levels, leaderboards, friends, chat and online presence",
+          "Signed installer with auto-update and a landing page with a playable demo",
+          "Hexagonal architecture backend, built with TDD"
+        ]
+      },
+      "freedom": {
+        "chamada": "Many apps. One login. All free.",
+        "categoria": "Platform · free SaaS",
+        "papel": "Team of 3",
+        "resumo": "A hub with a single Google login that brings together several free apps: household bill splitting, an AI-assisted PDF reader, habits and more. A single .NET backend serves every app, each on its own route, so the project keeps costing almost nothing.",
+        "detalhes": [
+          "Freedom is a platform of free everyday apps. A central Hub handles Google sign-in once and gives access to every app, which share the same account and user data (Firebase Auth and Firestore).",
+          "To keep costs near zero, a single .NET backend serves all apps, each on its own route (/api/<app>). Each app has its own React front end, and what repeats (login, layout, components) lives in shared monorepo packages."
+        ],
+        "destaques": [
+          "Household finances: splits the house bills among roommates",
+          "PDF reader: runs 100% in the browser, with an AI-assisted active reading mode",
+          "Ritmo: habit tracking",
+          "Other apps: bookshelf, grocery list, expense splitting (Rachou) and more",
+          "Hosted on Firebase Hosting, one site per app"
+        ]
+      },
+      "hds-finance": {
+        "chamada": "Bank statement becomes a monthly report.",
+        "categoria": "Personal finance",
+        "papel": "Author",
+        "resumo": "Reads the statement Banco Inter exports and builds the monthly close: income and expenses, balance, spending by category and investments, in a dashboard and as a PDF. Open to anyone, with no sign-up and no data stored. Built with hexagonal architecture and TDD.",
+        "detalhes": [
+          "Banco Inter offers neither a consolidated monthly view nor a statement API for individuals. hds-finance solves this using the file the bank itself exports (.ofx or .csv).",
+          "Each transaction is categorized and the system computes the monthly close: income versus expenses, balance over time, spending by category and investments. The result shows up in a dashboard with charts and also as a PDF (QuestPDF).",
+          "Anyone can use it: just upload the statement, no account needed. The file is processed only in memory while you use it and nothing is saved, neither in a database nor in logs. Close the page and the data is gone. The idea is to handle financial information with minimal collection, as Brazil's data protection law (LGPD) requires, and this is explained on a privacy page.",
+          "Behind the scenes, the same core also powers a personal mode with PostgreSQL and an email report, which I use for my own monthly close."
+        ],
+        "destaques": [
+          "Hexagonal architecture: Domain, Application, Infrastructure and the Api and Cli entry points",
+          "Built with TDD (xUnit and NSubstitute)",
+          "Command-line importer alongside the web interface",
+          "React 19 front end with shadcn/ui and Recharts",
+          "No sign-up and no storage: no amount is saved or shows up in logs"
+        ]
+      },
+      "hds-co": {
+        "chamada": "A whole store on the front end.",
+        "categoria": "E-commerce · front end",
+        "papel": "Author",
+        "resumo": "Fictional online store with categories, favorites, cart and stock checks, consuming DummyJSON. Global state via context and favorites saved in the browser.",
+        "detalhes": [
+          "Hds.co is a fictional online store built to practice a complete front end. Products come from the public DummyJSON API, with category listings and a details page for each item.",
+          "The cart and favorites live in global state with Context, and favorites are saved in localStorage so they're still there after closing the browser."
+        ],
+        "destaques": [
+          "Stock check before adding to cart",
+          "Deals page with an extra 10% off",
+          "Responsive layout with Tailwind"
+        ]
+      }
+    }
+  },
+  "sobre": {
+    "titulo": ["From support to", "code"],
+    "foto": "Photo of {{nome}}",
+    "legenda": "thinking about the next move",
+    "paragrafos": [
+      "I'm a full stack developer at ControlXRM Software, where I build features, reports and integrations with C#, ASP.NET MVC, SQL Server and React.",
+      "Before development, I worked with retail and payment systems, which gave me a solid foundation in SQL, integrations and troubleshooting production issues."
+    ],
+    "praticas": ["TDD", "REST APIs", "Semantic commits"],
+    "habilidades": { "csharp": "C# and .NET" }
+  },
+  "trajetoria": {
+    "titulo": ["Experience and", "education"],
+    "descricao": "From most recent to the beginning.",
+    "formacao": "Education",
+    "cursando": "In progress",
+    "concluido": "Completed",
+    "andamento": "{{curso}} course progress",
+    "logo": "{{lugar}} logo",
+    "empresas": {
+      "controlxrm": [
+        { "titulo": "Full stack developer", "periodo": "Apr 2026 – present", "texto": "C#, ASP.NET MVC/Razor and JavaScript for new features, reports and dashboards. SQL Server queries and stored procedures, REST integrations and processing of invoice (NF-e) XML." }
+      ],
+      "rpe": [
+        { "titulo": "IT Intern", "periodo": "Feb 2025 – Apr 2026", "texto": "Technical support for APIs, financial transactions and integrations. Debugging HTTP requests, SQL queries and technical documentation to give the team autonomy." }
+      ],
+      "roldao": [
+        { "titulo": "Systems Assistant", "periodo": "Jun 2024 – Jan 2025", "texto": "Troubleshooting SQL Server errors, QAS test scenarios, access to POS terminals via SSH and VNC and sales reconciliation across SAP, Zanthus, Sitef and Qlik." },
+        { "titulo": "Systems Apprentice", "periodo": "Apr 2023 – May 2024", "texto": "Requisitions, purchase orders and NF-e invoice entries in SAP, control spreadsheets and payment entries." }
+      ]
+    },
+    "cursos": {
+      "fam": { "nome": "Computer Science", "tipo": "Bachelor's degree" },
+      "senai": { "nome": "Electronics", "tipo": "Technical degree" }
+    }
+  },
+  "pessoal": {
+    "titulo": ["Off the", "code"],
+    "anterior": "Previous",
+    "proximo": "Next",
+    "interesses": "Interests",
+    "abas": {
+      "xadrez": {
+        "nome": "Chess",
+        "paragrafos": [
+          "Chess is one of my favorite hobbies outside work. I play quick games and solve puzzles to sharpen my calculation.",
+          "It's the same kind of thinking I use to debug a hard problem: see the options, predict the replies and pick the best line."
+        ]
+      },
+      "musica": {
+        "nome": "Music",
+        "paragrafos": [
+          "Music is always around. I play the transverse flute and I'm now starting on guitar, learning from scratch and having fun along the way."
+        ]
+      },
+      "jogos": {
+        "nome": "Games",
+        "paragrafos": [
+          "I've always loved video games and still consider myself a gamer, even if there's little time to play these days."
+        ]
+      }
+    },
+    "musica": {
+      "tocandoAgora": "Now playing",
+      "ensaio": "Home rehearsal",
+      "doZero": "from scratch",
+      "instrumentos": {
+        "flauta": { "nome": "Transverse flute", "estado": "I play" },
+        "guitarra": { "nome": "Guitar", "estado": "Beginner" }
+      }
+    },
+    "jogos": {
+      "favoritos": "Favorites",
+      "maisJoguei": "The ones I played the most",
+      "capa": "{{jogo}} cover"
+    }
+  },
+  "xadrez": {
+    "titulo": "Chess",
+    "noChess": "@{{usuario}} on Chess.com",
+    "desafie": "Challenge me",
+    "melhor": "best {{valor}}",
+    "recorde": "all-time high",
+    "taticas": "Puzzles",
+    "modos": { "Rápida": "Rapid", "Blitz": "Blitz", "Bullet": "Bullet" }
+  },
+  "contato": {
+    "ola": "hi!",
+    "titulo": ["Shall we", "talk?"],
+    "texto": "Open to full stack development opportunities. I reply to every message.",
+    "aberto": "Open to talk",
+    "email": "Email",
+    "copiado": "Copied",
+    "copiar": "Copy",
+    "mandarEmail": "Send email",
+    "baixarCv": "Download CV (PT)",
+    "onde": "Where",
+    "fuso": "Time zone",
+    "modelo": "Work model"
+  },
+  "rodape": { "voltarAoTopo": "Back to top" }
+}

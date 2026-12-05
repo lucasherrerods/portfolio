@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { useRef, useState, type ReactNode } from 'react'
 import { cursorDe } from './cursores'
@@ -17,7 +18,9 @@ export function Selecionar({ children, indice = 0, atraso = 0, className = '' }:
   const visto = useInView(ref, { once: true, margin: '-80px' })
   const reduzir = useReducedMotion()
   const [tamanho, setTamanho] = useState<string | null>(null)
+  const { t } = useTranslation()
   const cursor = cursorDe(indice)
+  const nomes = t('cursores', { returnObjects: true }) as string[]
 
   if (visto && tamanho === null && ref.current) {
     setTamanho(`${Math.round(ref.current.offsetWidth)} × ${Math.round(ref.current.offsetHeight)}`)
@@ -78,7 +81,7 @@ export function Selecionar({ children, indice = 0, atraso = 0, className = '' }:
               className="mt-4 rounded-full px-2 py-0.5 text-xs font-semibold"
               style={{ backgroundColor: cursor.cor, color: 'var(--color-fundo)' }}
             >
-              {cursor.nome}
+              {nomes[indice % nomes.length] ?? cursor.nome}
             </span>
           </motion.div>
         </div>

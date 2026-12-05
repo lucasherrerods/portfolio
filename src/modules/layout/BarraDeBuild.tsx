@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Check, LoaderCircle } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
@@ -6,6 +7,7 @@ import { etapas } from './links'
 
 // Barra que "compila" o site conforme a pessoa rola. Cada seção vista vira um passo do build.
 export function BarraDeBuild() {
+  const { t } = useTranslation()
   const [vistas, setVistas] = useState<Set<string>>(new Set())
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function BarraDeBuild() {
             <LoaderCircle className="size-4 animate-spin text-primaria motion-reduce:animate-none" aria-hidden />
           )}
           <span className="whitespace-nowrap">
-            {concluido ? 'build concluído' : `compilando · ${etapa.nome}`}
+            {concluido ? t('build.concluido') : t('build.compilando', { etapa: t(etapa.nome) })}
           </span>
           <span className="text-texto-suave">{indice + 1}/{etapas.length}</span>
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primaria transition-transform duration-500" style={{ transform: `scaleX(${progresso})` }} />

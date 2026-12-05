@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { ArrowDown } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Botao, Container, Pilula, TituloDuplo, perfil } from '../../shared'
@@ -8,19 +9,20 @@ const flutuar = (atraso: number) => ({
 })
 
 export function Hero() {
+  const { t } = useTranslation()
   return (
     <section className="overflow-hidden bg-faixa pb-24 pt-32 text-faixa-texto">
       <Container className="grid items-center gap-16 lg:grid-cols-12">
         <motion.div className="lg:col-span-7" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-          <Pilula tom="faixa">{perfil.cargo} · {perfil.local}</Pilula>
-          <TituloDuplo como="h1" inicio={`Oi, eu sou o`} destaque={`${perfil.nome}.`} tom="faixa" quebra className="mt-6 text-6xl sm:text-7xl" />
-          <p className="mt-4 font-display text-2xl font-semibold">{perfil.chamada}</p>
+          <Pilula tom="faixa">{t('perfil.cargo')} · {t('perfil.local')}</Pilula>
+          <TituloDuplo como="h1" inicio={t('hero.saudacao')} destaque={`${perfil.nome}.`} tom="faixa" quebra className="mt-6 text-6xl sm:text-7xl" />
+          <p className="mt-4 font-display text-2xl font-semibold">{t('perfil.chamada')}</p>
           <p className="mt-6 flex max-w-[60ch] flex-wrap items-baseline gap-x-3 gap-y-2 text-lg text-faixa-apagado">
-            {perfil.agora}
+            {t('perfil.agora')}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Botao variante="claro" href="#projetos" icone={<ArrowDown />}>Ver meus projetos</Botao>
-            <Botao variante="claro-contorno" href="#contato">Falar comigo</Botao>
+            <Botao variante="claro" href="#projetos" icone={<ArrowDown />}>{t('hero.verProjetos')}</Botao>
+            <Botao variante="claro-contorno" href="#contato">{t('hero.falarComigo')}</Botao>
           </div>
         </motion.div>
 

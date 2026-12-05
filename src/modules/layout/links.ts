@@ -1,15 +1,15 @@
 export const links = [
-  { href: '#projetos', nome: 'Projetos' },
-  { href: '#sobre', nome: 'Sobre' },
-  { href: '#trajetoria', nome: 'Trajetória' },
-  { href: '#contato', nome: 'Contato' },
+  { href: '#projetos', chave: 'nav.projetos' },
+  { href: '#sobre', chave: 'nav.sobre' },
+  { href: '#trajetoria', chave: 'nav.trajetoria' },
+  { href: '#contato', chave: 'nav.contato' },
 ]
 
-// Ordem das seções na página, para a barra de build.
+// Ordem das seções na página, para a barra de build. `nome` é a chave da tradução.
 export const etapas = [
-  { id: 'projetos', nome: 'Projetos' },
-  { id: 'sobre', nome: 'Sobre' },
-  { id: 'trajetoria', nome: 'Trajetória' },
-  { id: 'pessoal', nome: 'Fora do código' },
-  { id: 'contato', nome: 'Contato' },
+  { id: 'projetos', nome: 'nav.projetos' },
+  { id: 'sobre', nome: 'nav.sobre' },
+  { id: 'trajetoria', nome: 'nav.trajetoria' },
+  { id: 'pessoal', nome: 'nav.pessoal' },
+  { id: 'contato', nome: 'nav.contato' },
 ]
