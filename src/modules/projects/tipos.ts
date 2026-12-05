@@ -6,6 +6,9 @@ export type Projeto = {
   categoria: string
   chamada: string
   resumo: string
+  // Parágrafos e pontos que aparecem ao abrir "Como funciona".
+  detalhes: string[]
+  destaques: string[]
   grupos: Grupo[]
   stack: string[]
   papel: string
