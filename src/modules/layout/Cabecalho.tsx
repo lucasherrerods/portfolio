@@ -20,7 +20,7 @@ export function Cabecalho() {
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm font-medium">
             {links.map((l) => (
-              <li key={l.href}><a href={l.href} className="text-faixa-apagado hover:text-faixa-texto">{l.nome}</a></li>
+              <li key={l.href}><a href={l.href} className="border-b-2 border-transparent py-1 text-faixa-apagado transition-colors hover:border-faixa-suave hover:text-faixa-texto">{l.nome}</a></li>
             ))}
           </ul>
         </nav>

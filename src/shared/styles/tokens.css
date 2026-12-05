@@ -35,12 +35,16 @@
   --color-cubo-miolo: #101216;
 
   /* Tabuleiro de xadrez: casas em tons da faixa, iguais nos dois temas. */
-  --color-casa-clara: #d3e5ff;
-  --color-casa-escura: #5f91d6;
+  --color-casa-clara: #3d5272;
+  --color-casa-escura: #1f2c42;
   --color-casa-lance: #f5b83d;
   --color-casa-mate: #e5484d;
   --color-peca-branca: #fafcff;
-  --color-peca-preta: #141e2b;
+  --color-peca-preta: #0b0f16;
+  /* Fundo da abertura: escuro nos dois temas. */
+  --color-abertura: #07090d;
+  --color-abertura-texto: #8a94a6;
+  --color-abertura-destaque: #e8ecf3;
 
   --color-faixa: #3169b8;
   --color-faixa-escura: #245190;

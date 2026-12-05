@@ -10,7 +10,6 @@ export const perfil = {
   local: 'São Paulo, Brasil',
   fuso: 'UTC−3 (Brasília)',
   modelo: 'Remoto, híbrido ou presencial em SP',
-  idiomas: 'Português', // TODO: outros idiomas
   disponivel: true,
   foto: '/foto.webp',
   fotoCasual: 'https://github.com/lucasherrerods.png',

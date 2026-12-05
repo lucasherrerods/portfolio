@@ -19,7 +19,6 @@ export function Contato() {
     ['Onde', perfil.local],
     ['Fuso', perfil.fuso],
     ['Modelo', perfil.modelo],
-    ['Idiomas', perfil.idiomas],
   ]
 
   return (
