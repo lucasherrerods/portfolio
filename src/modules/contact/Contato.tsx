@@ -19,7 +19,6 @@ export function Contato() {
     ['Onde', perfil.local],
     ['Fuso', perfil.fuso],
     ['Modelo', perfil.modelo],
-    ['Idiomas', perfil.idiomas],
   ]
 
   return (
@@ -30,11 +29,11 @@ export function Contato() {
           <div>
             <div className="flex items-center gap-4">
               <img src={perfil.foto} alt="" className="size-16 rounded-full border-2 border-faixa-suave object-cover" />
-              <p className="rounded-2xl rounded-bl-sm bg-faixa-texto px-4 py-2 text-sm font-medium text-faixa-escura">me manda um oi!</p>
+              <p className="rounded-2xl rounded-bl-sm bg-faixa-texto px-4 py-2 text-sm font-medium text-faixa-escura">olá!</p>
             </div>
-            <TituloDuplo id="contato-titulo" inicio="Bora construir" destaque="algo juntos?" tom="faixa" quebra className="mt-8 text-5xl sm:text-6xl" />
+            <TituloDuplo id="contato-titulo" inicio="Vamos" destaque="conversar?" tom="faixa" quebra className="mt-8 text-5xl sm:text-6xl" />
             <p className="mt-6 max-w-[48ch] text-lg text-faixa-apagado">
-              Estou aberto a vagas e projetos de desenvolvimento. Me dá um oi e eu respondo rápido.
+              Aberto a oportunidades em desenvolvimento full stack. Respondo todas as mensagens.
             </p>
             {perfil.disponivel && (
               <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-faixa-borda px-4 py-2 text-sm">
@@ -42,7 +41,7 @@ export function Contato() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-faixa-disponivel opacity-60 motion-reduce:hidden" />
                   <span className="relative inline-flex size-2 rounded-full bg-faixa-disponivel" />
                 </span>
-                Disponível para novas oportunidades
+                Aberto a conversar
               </p>
             )}
           </div>

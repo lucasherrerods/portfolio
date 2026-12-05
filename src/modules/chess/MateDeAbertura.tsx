@@ -4,9 +4,9 @@ import { mateDaAbertura } from './dados'
 import { aplicarLance, casaParaXY, montarPosicao } from './partida'
 import { ATRASO_DA_ONDA, Casas, corDoLance, distancia, estiloDaPeca, simbolos } from './visual'
 
-const INICIO = 400
-const POR_LANCE = 340
-const SEGURA_O_MATE = 750
+const INICIO = 250
+const POR_LANCE = 240
+const SEGURA_O_MATE = 500
 const DURACAO_DA_ONDA = 8 * ATRASO_DA_ONDA + 0.4
 
 const { inicio, lances, perspectiva, titulo, jogadores, local } = mateDaAbertura
@@ -90,8 +90,8 @@ export function MateDeAbertura({ aoTerminar }: { aoTerminar: () => void }) {
               opacity: saindo ? 0 : 1,
             }}
             transition={{
-              default: { duration: 0.36, ease: [0.4, 0, 0.2, 1] },
-              rotate: { delay: 0.35, type: 'spring', stiffness: 180, damping: 14 },
+              default: { duration: 0.26, ease: [0.4, 0, 0.2, 1] },
+              rotate: { delay: 0.25, type: 'spring', stiffness: 180, damping: 14 },
               scale: { delay: saindo ? atrasoNaOnda : 0, duration: 0.3 },
               opacity: { delay: saindo ? atrasoNaOnda : 0, duration: 0.3 },
             }}

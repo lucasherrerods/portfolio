@@ -1,6 +1,7 @@
 import { ArrowRight, FolderGit2 } from 'lucide-react'
 import { IconeDaTech } from '../../shared'
 import { Capa } from './Capa'
+import { ModalDoProjeto } from './ModalDoProjeto'
 import type { Projeto } from './tipos'
 
 export function CartaoDeProjeto({ projeto, grande }: { projeto: Projeto; grande?: boolean }) {
@@ -17,6 +18,7 @@ export function CartaoDeProjeto({ projeto, grande }: { projeto: Projeto; grande?
           </a>
         </h3>
         <p className="mt-2 max-w-[60ch] text-texto-suave">{projeto.resumo}</p>
+        <ModalDoProjeto projeto={projeto} />
         <ul aria-label="Stack" className="mt-6 flex flex-wrap gap-2">
           {projeto.stack.map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-borda px-3 py-1 text-xs font-medium text-texto-suave">

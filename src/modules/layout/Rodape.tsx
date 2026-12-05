@@ -1,39 +1,33 @@
 import { ArrowUp } from 'lucide-react'
-import { Container, perfil } from '../../shared'
+import { Container, IconeDaTech, perfil } from '../../shared'
+
+const botaoIcone = 'grid size-10 place-items-center rounded-full border border-faixa-borda text-faixa-apagado transition-colors hover:text-faixa-texto'
 
 export function Rodape() {
-  const contatos = [
-    perfil.email && { nome: perfil.email, href: `mailto:${perfil.email}` },
-    perfil.linkedin && { nome: 'LinkedIn ↗', href: perfil.linkedin },
-    { nome: 'GitHub ↗', href: perfil.github },
-  ].filter((c): c is { nome: string; href: string } => Boolean(c))
+  const redes = [
+    perfil.github && { nome: 'GitHub', href: perfil.github },
+    perfil.linkedin && { nome: 'LinkedIn', href: perfil.linkedin },
+  ].filter((r): r is { nome: string; href: string } => Boolean(r))
 
   return (
-    <footer className="overflow-hidden bg-faixa-escura pt-10 text-faixa-texto">
-      <Container>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 font-mono text-xs text-faixa-apagado">
-          <p>© {new Date().getFullYear()} {perfil.nome} · {perfil.local}</p>
-          <ul className="flex gap-6">
-            {contatos.map((c) => (
-              <li key={c.href}><a href={c.href} target="_blank" rel="noreferrer" className="hover:text-faixa-texto">{c.nome}</a></li>
-            ))}
-          </ul>
-          <a href="#" className="inline-flex items-center gap-1 hover:text-faixa-texto">voltar ao topo <ArrowUp className="size-3.5" aria-hidden /></a>
-        </div>
+    <footer className="bg-faixa-escura pb-24 pt-10 text-faixa-texto sm:pb-10">
+      <Container className="flex flex-wrap items-center justify-between gap-4">
+        <p className="font-mono text-xs text-faixa-apagado">© {new Date().getFullYear()} {perfil.nomeCompleto} · {perfil.local}</p>
+        <ul className="flex items-center gap-2">
+          {redes.map((r) => (
+            <li key={r.nome}>
+              <a href={r.href} target="_blank" rel="noreferrer" aria-label={r.nome} className={botaoIcone}>
+                <IconeDaTech nome={r.nome} className="size-4" />
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#" aria-label="Voltar ao topo" className={botaoIcone}>
+              <ArrowUp className="size-4" aria-hidden />
+            </a>
+          </li>
+        </ul>
       </Container>
-      {/* Nome gigante em retícula de pontos, cortado pela borda de baixo. */}
-      <p
-        aria-hidden
-        className="mt-12 select-none overflow-hidden text-center font-display text-[30vw] font-bold leading-[0.8] tracking-tighter text-transparent"
-        style={{
-          backgroundImage: 'radial-gradient(circle, var(--color-faixa-suave) 38%, transparent 42%)',
-          backgroundSize: '7px 7px',
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-        }}
-      >
-        {perfil.nome.toLowerCase()}
-      </p>
     </footer>
   )
 }

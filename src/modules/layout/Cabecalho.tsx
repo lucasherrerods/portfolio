@@ -1,6 +1,7 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
 import { Container, perfil, useTema } from '../../shared'
+import { CuboMontando } from '../cube'
 import { links } from './links'
 
 export function Cabecalho() {
@@ -13,14 +14,13 @@ export function Cabecalho() {
         Pular para os projetos
       </a>
       <Container className="flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <span className="grid size-8 place-items-center rounded-lg bg-faixa-suave text-sm text-faixa-escura">{perfil.iniciais}</span>
-          {perfil.nome}
+        <a href="#" aria-label={`${perfil.nomeCompleto}, voltar ao topo`} className="grid size-12 place-items-center">
+          <CuboMontando />
         </a>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm font-medium">
             {links.map((l) => (
-              <li key={l.href}><a href={l.href} className="text-faixa-apagado hover:text-faixa-texto">{l.nome}</a></li>
+              <li key={l.href}><a href={l.href} className="border-b-2 border-transparent py-1 text-faixa-apagado transition-colors hover:border-faixa-suave hover:text-faixa-texto">{l.nome}</a></li>
             ))}
           </ul>
         </nav>

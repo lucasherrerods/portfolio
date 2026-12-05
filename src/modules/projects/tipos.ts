@@ -1,4 +1,4 @@
-export type Grupo = 'destaques' | 'full-stack' | 'estudos'
+export type Grupo = 'destaques' | 'estudos'
 
 export type Projeto = {
   slug: string
@@ -6,6 +6,9 @@ export type Projeto = {
   categoria: string
   chamada: string
   resumo: string
+  // Parágrafos e pontos que aparecem ao abrir "Como funciona".
+  detalhes: string[]
+  destaques: string[]
   grupos: Grupo[]
   stack: string[]
   papel: string

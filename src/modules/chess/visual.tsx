@@ -12,8 +12,8 @@ export function estiloDaPeca(cor: Cor): CSSProperties {
   return {
     fontFamily: '"Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif',
     color: branca ? 'var(--color-peca-branca)' : 'var(--color-peca-preta)',
-    // Contorno por fora do preenchimento, para a peça branca continuar branca.
-    WebkitTextStroke: branca ? '2px var(--color-peca-preta)' : undefined,
+    // Contorno por fora do preenchimento: a branca ganha borda escura e a preta, clara, para não sumir nas casas escuras.
+    WebkitTextStroke: branca ? '2px var(--color-peca-preta)' : '1.5px var(--color-casa-clara)',
     paintOrder: 'stroke fill',
   }
 }
@@ -25,7 +25,7 @@ type PropsDasCasas = {
   desfazerDe?: { x: number; y: number }
 }
 
-export const ATRASO_DA_ONDA = 0.03
+export const ATRASO_DA_ONDA = 0.022
 
 // Distância "de rei" entre duas casas: quantos passos de rei separam uma da outra.
 export const distancia = (a: { x: number; y: number }, b: { x: number; y: number }) =>

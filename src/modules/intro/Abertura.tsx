@@ -12,14 +12,14 @@ export function Abertura() {
     <AnimatePresence>
       {visivel && (
         <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-fundo"
+          className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-abertura"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.25 }}
         >
           <MateDeAbertura aoTerminar={fechar} />
           <button
             onClick={fechar}
-            className="absolute bottom-6 right-6 px-2 py-1 text-sm text-texto-suave underline-offset-4 hover:text-texto hover:underline"
+            className="absolute bottom-6 right-6 px-2 py-1 text-sm text-abertura-texto underline-offset-4 hover:text-abertura-destaque hover:underline"
           >
             Pular
           </button>

@@ -3,13 +3,13 @@ import { habilidades, paragrafos, praticas } from './dados'
 
 export function Sobre() {
   return (
-    <Secao id="sobre" titulo={['Do código ao', 'produto']}>
+    <Secao id="sobre" titulo={['Do suporte ao', 'código']}>
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Revelar>
             <figure className="mx-auto max-w-xs -rotate-3 rounded-2xl border border-borda bg-superficie p-3 pb-4">
-              <img src={perfil.fotoCasual} alt={`Foto de ${perfil.nome}`} className="aspect-square w-full rounded-xl object-cover" />
-              <figcaption className="mt-3 text-center text-sm text-texto-suave">caçando o próximo bug…</figcaption>
+              <img src={perfil.fotoCasual} alt={`Foto de ${perfil.nomeCompleto}`} className="aspect-square w-full rounded-xl object-cover" />
+              <figcaption className="mt-3 text-center text-sm text-texto-suave">pensando no próximo lance</figcaption>
             </figure>
             <div className="mt-12 space-y-4 text-texto-suave">
               {paragrafos.map((p) => <p key={p}>{p}</p>)}
