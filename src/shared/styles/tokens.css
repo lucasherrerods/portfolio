@@ -25,6 +25,15 @@
   --color-cursor-3: #f5b83d;
   --color-cursor-4: #f07aa8;
 
+  /* Cubo mágico do canto da tela: as seis cores padrão, iguais nos dois temas. */
+  --color-cubo-u: #f4f4f6;
+  --color-cubo-d: #facc15;
+  --color-cubo-r: #e5484d;
+  --color-cubo-l: #f5913d;
+  --color-cubo-f: #3fcf8e;
+  --color-cubo-b: #3b82f6;
+  --color-cubo-miolo: #101216;
+
   /* Tabuleiro de xadrez: casas em tons da faixa, iguais nos dois temas. */
   --color-casa-clara: #d3e5ff;
   --color-casa-escura: #5f91d6;

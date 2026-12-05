@@ -27,7 +27,7 @@ src/
     tema/             tema claro/escuro
     perfil/           dados pessoais (nome, links, e-mail) num lugar só
     ui/               componentes base: Botao, Secao, TituloDuplo, Pilula, Selecionar, Revelar, Container
-  modules/<nome>/     uma pasta por seção: intro, layout, hero, projects, about, journey, personal, chess, contact, terminal
+  modules/<nome>/     uma pasta por seção: intro, layout, hero, projects, about, journey, personal, chess, cube, contact, terminal
     index.ts          API pública do módulo
     dados.ts          conteúdo da seção
 docs/design.md        regras visuais

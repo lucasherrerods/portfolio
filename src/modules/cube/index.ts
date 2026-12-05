@@ -1,0 +1,1 @@
+export { CuboMontando } from './CuboMontando'
