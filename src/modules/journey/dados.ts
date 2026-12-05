@@ -14,6 +14,6 @@ export const trajetoria: { lugar: string; cargos: Cargo[] }[] = [
 ]
 
 export const formacao = [
-  { nome: 'Bacharelado em Ciência da Computação', lugar: 'Centro Universitário FAM · cursando', ano: '2024 – 2028', logo: '/fam.png' },
-  { nome: 'Técnico em Eletroeletrônica', lugar: 'Senai São Paulo', ano: '2021 – 2022', logo: '/senai.png' },
+  { nome: 'Bacharelado em Ciência da Computação', lugar: 'Centro Universitário FAM · cursando', ano: '2024 – 2028', logo: '/fam.jpg' },
+  { nome: 'Técnico em Eletroeletrônica', lugar: 'Senai São Paulo', ano: '2021 – 2022', logo: '/senai.jpg' },
 ]
