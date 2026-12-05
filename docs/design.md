@@ -46,8 +46,8 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 
 | Regra | No portfólio | Onde |
 |---|---|---|
-| Cor (1, 2, 3) | Neutros frios tingidos de violeta. Mais escuro `#0f0f16`, mais claro `#fcfcfe`. | `src/shared/styles/tokens.css` |
-| Ritmo da página | Seções alternam entre a **faixa** (índigo/violeta: hero, contato, rodapé) e o fundo neutro. A troca de fundo já é o divisor: sem linha extra entre elas (regra 13). | `bg-faixa`, `Secao tom="faixa"` |
+| Cor (1, 2, 3) | Neutros frios tingidos de azul. Mais escuro `#0f1216`, mais claro `#fcfdfe`. | `src/shared/styles/tokens.css` |
+| Ritmo da página | Seções alternam entre a **faixa** (azul: hero, contato, rodapé) e o fundo neutro. A troca de fundo já é o divisor: sem linha extra entre elas (regra 13). | `bg-faixa`, `Secao tom="faixa"` |
 | Contraste (5, 4) | Uma cor de destaque (`primaria`) no fundo neutro e `faixa-suave` na faixa. O verde `disponivel` só em status. | tokens |
 | Títulos | Sempre em duas cores: a segunda parte leva o destaque. | `TituloDuplo` |
 | Profundidade (9, 11, 12, 7) | Só borda + brilho, sem sombras nos dois temas. `superficie` é mais clara que `fundo`. | `bg-superficie border-borda` |
@@ -66,10 +66,9 @@ Nenhuma regra é obrigatória: quebre qualquer uma quando houver um bom motivo, 
 - Entrada de seção: subir 16px e aparecer em 0,5s, uma vez só (`Revelar`).
 - **Abertura com mate** (`MateDeAbertura`): só o tabuleiro, grande e sem moldura, sobre o fundo do site. Nada de título, legenda ou frase. Toca o fim da Partida do Século (Byrne × Fischer, 1956), o mate em 3, de 39…Ce2+ até 41…Tc2#, visto pelas pretas. As casas do lance acendem e os cavalos saltam em arco. No mate, a casa do rei fica vermelha e o rei tomba; um instante depois, o próprio tabuleiro se desfaz em onda a partir do rei, casa por casa, e o site aparece por trás. Único texto: "Pular", discreto no canto. Não aparece com movimento reduzido. Cada lance é conferido em `mate.test.ts`.
 - **Seleção antes de aparecer** (`Selecionar`): um cursor com nome (entender, testar, construir, entregar) entra, arrasta uma caixa de seleção do tamanho do bloco, com alças nos cantos e a medida `L × A`, e só então o conteúdo aparece. Vale para títulos de seção e cartões. Com movimento reduzido, o conteúdo aparece direto.
-- **Xadrez** (`modules/chess`): no fim da seção Sobre, o tabuleiro reproduz a Partida da Ópera (Morphy, 1858), um lance a cada 1,1s, com as peças deslizando e as casas do último lance destacadas. Só anda enquanto está na tela; no fim, espera e recomeça. Com movimento reduzido, mostra a posição final parada. Casas e peças usam `--color-casa-*` e `--color-peca-*`.
-- **Cursor de foco** (`CursorFoco`): colchetes nos quatro cantos seguem o mouse e abraçam o link ou botão embaixo dele. Só com mouse; o cursor do sistema continua. Usa `mix-blend-difference` para aparecer em qualquer fundo.
+- **Xadrez em "Fora do código"** (`PerfilXadrez`, seção `personal`): card com o rating ao vivo do Chess.com (API pública) e link para desafiar. Sem a API, fica só o link.
 - **Terminal** (`modules/terminal`): abre só com Ctrl+K, sem botão visível. Easter egg para quem descobrir.
-- Os cursores usam `--color-cursor-1…4`, iguais nos dois temas, com brilhos distintos (regra 4).
+- Os cursores de seleção usam a cor do texto (claros no tema escuro, escuros no claro), sem cor por etapa.
 - A barra de build no rodapé da tela avança a cada seção vista (`BarraDeBuild`).
 - O cartão do hero flutua devagar e para com movimento reduzido.
 

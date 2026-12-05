@@ -52,7 +52,7 @@ export function Selecionar({ children, indice = 0, atraso = 0, className = '' }:
             ))}
             <motion.span
               className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded px-2 font-mono text-xs leading-6"
-              style={{ backgroundColor: cursor.cor, color: 'var(--color-cursor-texto)' }}
+              style={{ backgroundColor: cursor.cor, color: 'var(--color-fundo)' }}
               initial={{ opacity: 0 }}
               animate={{ opacity: [0, 0, 1, 1] }}
               transition={{ ...tempo, times: [0, 0.4, 0.5, 1] }}
@@ -72,11 +72,11 @@ export function Selecionar({ children, indice = 0, atraso = 0, className = '' }:
             transition={{ ...tempo, duration: DURACAO * 1.2, times: [0, 0.15, 0.5, 0.8, 1] }}
           >
             <svg viewBox="0 0 16 16" className="size-5 drop-shadow-sm" style={{ color: cursor.cor }}>
-              <path d="M1 1l5.5 13 2-5.5L14 6.5z" fill="currentColor" stroke="var(--color-cursor-texto)" strokeWidth="1" strokeLinejoin="round" />
+              <path d="M1 1l5.5 13 2-5.5L14 6.5z" fill="currentColor" stroke="var(--color-fundo)" strokeWidth="1" strokeLinejoin="round" />
             </svg>
             <span
               className="mt-4 rounded-full px-2 py-0.5 text-xs font-semibold"
-              style={{ backgroundColor: cursor.cor, color: 'var(--color-cursor-texto)' }}
+              style={{ backgroundColor: cursor.cor, color: 'var(--color-fundo)' }}
             >
               {cursor.nome}
             </span>

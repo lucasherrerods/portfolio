@@ -16,7 +16,7 @@ describe('interpretar', () => {
   })
 
   it('atalhos de seção funcionam sem cd', () => {
-    expect(interpretar('xadrez')).toEqual({ tipo: 'ir', alvo: 'sobre' })
+    expect(interpretar('xadrez')).toEqual({ tipo: 'ir', alvo: 'pessoal' })
   })
 
   it('tema, limpar e fechar', () => {

@@ -1,5 +1,4 @@
 import { IconeDaTech, Pilula, Revelar, Secao, perfil } from '../../shared'
-import { Tabuleiro } from '../chess'
 import { habilidades, paragrafos, praticas } from './dados'
 
 export function Sobre() {
@@ -32,9 +31,6 @@ export function Sobre() {
           <ul className="mt-8 flex flex-wrap gap-2">
             {praticas.map((p) => <li key={p}><Pilula>{p}</Pilula></li>)}
           </ul>
-          <Revelar className="mt-16 flex justify-center lg:justify-start">
-            <Tabuleiro />
-          </Revelar>
         </div>
       </div>
     </Secao>

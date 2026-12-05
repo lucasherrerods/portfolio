@@ -1,8 +1,9 @@
 // O primeiro nome de cada seção é o que aparece no "ls".
 export const secoes = [
   { id: 'projetos', nomes: ['projetos', 'projects'] },
-  { id: 'sobre', nomes: ['sobre', 'about', 'xadrez'] },
+  { id: 'sobre', nomes: ['sobre', 'about'] },
   { id: 'trajetoria', nomes: ['trajetoria', 'trajetória', 'experiencia'] },
+  { id: 'pessoal', nomes: ['fora-do-codigo', 'xadrez', 'hobbies'] },
   { id: 'contato', nomes: ['contato', 'contact'] },
 ]
 

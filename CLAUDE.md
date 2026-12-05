@@ -1,6 +1,6 @@
 # portfolio
 
-Portfólio pessoal: uma página só. Inspirado no formato de https://moraeslais.github.io/ (faixas coloridas alternando com seções neutras, títulos em duas cores, projetos por grupo, contato com disponibilidade). Onde ela usa metáforas de Figma, aqui são de dev: abertura com o mate final de Byrne × Fischer (1956), cursores com nome que selecionam cada bloco antes dele aparecer, barra de build e um terminal escondido (Ctrl+K). O hobby de xadrez aparece na abertura e num tabuleiro animado no Sobre que reproduz a Partida da Ópera. Do portfólio pedrolcs veio o cursor de colchetes de foco.
+Portfólio pessoal: uma página só. Inspirado no formato de https://moraeslais.github.io/ (faixas coloridas alternando com seções neutras, títulos em duas cores, projetos por grupo, contato com disponibilidade). Onde ela usa metáforas de Figma, aqui são de dev: abertura com o mate final de Byrne × Fischer (1956), cursores com nome que selecionam cada bloco antes dele aparecer, barra de build e um terminal escondido (Ctrl+K). O hobby de xadrez aparece na abertura e num card da seção "Fora do código" com o rating ao vivo do Chess.com.
 
 ## Stack
 - React 19 + TypeScript + Vite
@@ -27,7 +27,7 @@ src/
     tema/             tema claro/escuro
     perfil/           dados pessoais (nome, links, e-mail) num lugar só
     ui/               componentes base: Botao, Secao, TituloDuplo, Pilula, Selecionar, Revelar, Container
-  modules/<nome>/     uma pasta por seção: intro, layout, hero, projects, about, journey, chess, contact, terminal
+  modules/<nome>/     uma pasta por seção: intro, layout, hero, projects, about, journey, personal, chess, contact, terminal
     index.ts          API pública do módulo
     dados.ts          conteúdo da seção
 docs/design.md        regras visuais

@@ -10,5 +10,6 @@ export const etapas = [
   { id: 'projetos', nome: 'Projetos' },
   { id: 'sobre', nome: 'Sobre' },
   { id: 'trajetoria', nome: 'Trajetória' },
+  { id: 'pessoal', nome: 'Fora do código' },
   { id: 'contato', nome: 'Contato' },
 ]
