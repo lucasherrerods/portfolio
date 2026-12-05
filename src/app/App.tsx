@@ -7,12 +7,14 @@ import { Trajetoria } from '../modules/journey'
 import { BarraDeBuild, Cabecalho, Rodape } from '../modules/layout'
 import { Projetos } from '../modules/projects'
 import { Terminal } from '../modules/terminal'
+import { TrocaDeIdioma } from '../shared'
 
 export function App() {
   return (
     <>
       <Abertura />
       <Cabecalho />
+      <TrocaDeIdioma>
       <main>
         <Hero />
         <Projetos />
@@ -22,6 +24,7 @@ export function App() {
         <Contato />
       </main>
       <Rodape />
+      </TrocaDeIdioma>
       <BarraDeBuild />
       <Terminal />
     </>

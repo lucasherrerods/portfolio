@@ -21,7 +21,7 @@ export const textos = {
     'exit             fecha o terminal',
   ],
   whoami: [
-    'lucas: dev full stack na ControlXRM, em São Paulo.',
+    'lucas: dev full stack na ControlXRM Software, em São Paulo.',
     'Antes: suporte, sistemas e pagamentos. Hoje: C#, .NET e React.',
   ],
   stack: [

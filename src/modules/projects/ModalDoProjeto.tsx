@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Info, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useRef, useState } from 'react'
@@ -5,6 +6,8 @@ import type { Projeto } from './tipos'
 
 // Botão "Como funciona" que abre um <dialog> nativo: foco preso, Esc fecha e o fundo escurece.
 export function ModalDoProjeto({ projeto }: { projeto: Projeto }) {
+  const { t } = useTranslation()
+  const texto = (campo: string) => `projetos.itens.${projeto.slug}.${campo}`
   const ref = useRef<HTMLDialogElement>(null)
   // Remonta o conteúdo a cada abertura para a animação rodar de novo.
   const [aberto, setAberto] = useState(false)
@@ -18,7 +21,7 @@ export function ModalDoProjeto({ projeto }: { projeto: Projeto }) {
         }}
         className="relative z-10 mt-4 inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-medium text-primaria hover:underline"
       >
-        <Info className="size-4" aria-hidden /> Como funciona
+        <Info className="size-4" aria-hidden /> {t('projetos.comoFunciona')}
       </button>
       <dialog
         ref={ref}
@@ -37,29 +40,29 @@ export function ModalDoProjeto({ projeto }: { projeto: Projeto }) {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-texto-suave">{projeto.categoria}</p>
+              <p className="text-sm text-texto-suave">{t(texto('categoria'))}</p>
               <h3 id={`modal-${projeto.slug}`} className="mt-1 font-display text-2xl font-bold tracking-tight">
                 {projeto.nome}
               </h3>
-              <p className="mt-1 text-xs text-texto-suave">{projeto.papel} · {projeto.ano}</p>
+              <p className="mt-1 text-xs text-texto-suave">{t(texto('papel'))} · {projeto.ano}</p>
             </div>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              aria-label="Fechar"
+              aria-label={t('projetos.fechar')}
               className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-borda text-texto-suave hover:text-texto"
             >
               <X className="size-4" aria-hidden />
             </button>
           </div>
           <div className="mt-6 space-y-4 leading-relaxed text-texto-suave">
-            {projeto.detalhes.map((p) => (
+            {(t(texto('detalhes'), { returnObjects: true }) as string[]).map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-          <h4 className="mt-8 text-xs font-semibold uppercase tracking-wider text-texto-suave">Destaques</h4>
+          <h4 className="mt-8 text-xs font-semibold uppercase tracking-wider text-texto-suave">{t('projetos.destaques')}</h4>
           <ul className="mt-3 space-y-2 text-sm text-texto-suave">
-            {projeto.destaques.map((d) => (
+            {(t(texto('destaques'), { returnObjects: true }) as string[]).map((d) => (
               <li key={d} className="flex gap-2">
                 <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primaria" aria-hidden />
                 {d}
@@ -67,8 +70,8 @@ export function ModalDoProjeto({ projeto }: { projeto: Projeto }) {
             ))}
           </ul>
           <div className="mt-8 flex gap-6 text-sm font-medium">
-            {projeto.site && <a href={projeto.site} target="_blank" rel="noreferrer" className="text-primaria hover:underline">Ver projeto</a>}
-            {projeto.repositorio && <a href={projeto.repositorio} target="_blank" rel="noreferrer" className="text-texto-suave hover:text-texto">Código</a>}
+            {projeto.site && <a href={projeto.site} target="_blank" rel="noreferrer" className="text-primaria hover:underline">{t('projetos.verProjeto')}</a>}
+            {projeto.repositorio && <a href={projeto.repositorio} target="_blank" rel="noreferrer" className="text-texto-suave hover:text-texto">{t('projetos.codigo')}</a>}
           </div>
         </motion.div>
         )}

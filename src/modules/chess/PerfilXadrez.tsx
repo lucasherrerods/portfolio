@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Botao, IconeDaTech, perfil } from '../../shared'
@@ -5,6 +6,7 @@ import { resumirRatings, type Ratings } from './ratings'
 
 // Card do Chess.com em "Fora do código". O rating vem ao vivo da API pública; se ela falhar, sobra o link.
 export function PerfilXadrez() {
+  const { t } = useTranslation()
   const [ratings, setRatings] = useState<Ratings | null>(null)
   const [falhou, setFalhou] = useState(false)
 
@@ -21,8 +23,8 @@ export function PerfilXadrez() {
 
   const numeros = ratings
     ? [
-        ...ratings.modos.map((m) => ({ rotulo: m.nome, valor: m.atual, nota: m.melhor > m.atual ? `melhor ${m.melhor}` : 'recorde' })),
-        ...(ratings.taticas ? [{ rotulo: 'Táticas', valor: ratings.taticas, nota: 'recorde' }] : []),
+        ...ratings.modos.map((m) => ({ rotulo: t(`xadrez.modos.${m.nome}`), valor: m.atual, nota: m.melhor > m.atual ? t('xadrez.melhor', { valor: m.melhor }) : t('xadrez.recorde') })),
+        ...(ratings.taticas ? [{ rotulo: t('xadrez.taticas'), valor: ratings.taticas, nota: t('xadrez.recorde') }] : []),
       ]
     : []
 
@@ -34,12 +36,12 @@ export function PerfilXadrez() {
             <IconeDaTech nome="Chess.com" className="size-6" />
           </span>
           <div>
-            <h3 className="font-display text-xl font-bold">Xadrez</h3>
-            <p className="text-sm text-texto-suave">@{perfil.xadrez.usuario} no Chess.com</p>
+            <h3 className="font-display text-xl font-bold">{t('xadrez.titulo')}</h3>
+            <p className="text-sm text-texto-suave">{t('xadrez.noChess', { usuario: perfil.xadrez.usuario })}</p>
           </div>
         </div>
         <Botao variante="contorno" href={perfil.xadrez.url} target="_blank" rel="noreferrer" icone={<ArrowUpRight />}>
-          Me desafie
+          {t('xadrez.desafie')}
         </Botao>
       </div>
 

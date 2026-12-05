@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Music } from 'lucide-react'
 import { motion } from 'motion/react'
 import { instrumentos } from './dados'
@@ -12,6 +13,7 @@ const barras = [
 ]
 
 export function CartaoMusica() {
+  const { t } = useTranslation()
   return (
     <div className="rounded-3xl border border-borda bg-superficie p-6 sm:p-8">
       <div className="flex items-center gap-4">
@@ -19,8 +21,8 @@ export function CartaoMusica() {
           <Music className="size-6" aria-hidden />
         </span>
         <div className="flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-texto-suave">Tocando agora</p>
-          <h3 className="font-display text-xl font-bold">Ensaio em casa</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-texto-suave">{t('pessoal.musica.tocandoAgora')}</p>
+          <h3 className="font-display text-xl font-bold">{t('pessoal.musica.ensaio')}</h3>
         </div>
         <div aria-hidden className="flex h-8 items-end gap-1">
           {barras.map((alturas, i) => (
@@ -37,11 +39,11 @@ export function CartaoMusica() {
 
       <ul className="mt-8 divide-y divide-borda border-y border-borda">
         {instrumentos.map((i) => (
-          <li key={i.nome} className="flex items-center justify-between gap-4 py-4">
-            <span className="font-medium">{i.nome}</span>
+          <li key={i.id} className="flex items-center justify-between gap-4 py-4">
+            <span className="font-medium">{t(`pessoal.musica.instrumentos.${i.id}.nome`)}</span>
             <span className={`inline-flex items-center gap-2 text-sm ${i.ativo ? 'text-disponivel' : 'text-texto-suave'}`}>
               <span className={`size-2 rounded-full ${i.ativo ? 'bg-disponivel' : 'bg-cursor-3'}`} aria-hidden />
-              {i.estado}
+              {t(`pessoal.musica.instrumentos.${i.id}.estado`)}
             </span>
           </li>
         ))}
@@ -57,7 +59,7 @@ export function CartaoMusica() {
           />
         </div>
         <div className="mt-2 flex justify-between font-mono text-xs text-texto-suave">
-          <span>do zero</span>
+          <span>{t('pessoal.musica.doZero')}</span>
           <span>∞</span>
         </div>
       </div>
