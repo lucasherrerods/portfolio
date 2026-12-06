@@ -86,6 +86,13 @@
     scroll-padding-top: 80px;
   }
 
+  /* Os cursores do Selecionar passam da borda dos blocos; sem isto o celular ganha scroll lateral.
+     clip (e não hidden) para não quebrar o position: sticky. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

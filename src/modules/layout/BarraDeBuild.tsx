@@ -36,14 +36,14 @@ export function BarraDeBuild() {
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
-          className="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 overflow-hidden rounded-full border border-borda bg-superficie py-2 pl-4 pr-6 font-mono text-sm"
+          className="fixed bottom-6 left-1/2 z-40 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-4 overflow-hidden rounded-full border border-borda bg-superficie py-2 pl-4 pr-6 font-mono text-sm"
         >
           {concluido ? (
             <Check className="size-4 text-disponivel" aria-hidden />
           ) : (
             <LoaderCircle className="size-4 animate-spin text-primaria motion-reduce:animate-none" aria-hidden />
           )}
-          <span className="whitespace-nowrap">
+          <span className="min-w-0 truncate">
             {concluido ? t('build.concluido') : t('build.compilando', { etapa: t(etapa.nome) })}
           </span>
           <span className="text-texto-suave">{indice + 1}/{etapas.length}</span>
