@@ -119,3 +119,32 @@
     }
   }
 }
+
+/* Entrada do modal "Como funciona": a folha sobe de baixo no celular e o cartão surge no centro a partir de sm.
+   Em CSS para rodar sempre que o <dialog> abre; com movimento reduzido, só um fade. */
+@keyframes modal-sobe {
+  from { transform: translateY(100%); }
+}
+@keyframes modal-surge {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+}
+.modal-painel {
+  animation: modal-sobe 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+dialog[open]::backdrop {
+  animation: modal-fade 0.3s ease-out;
+}
+@media (min-width: 40rem) {
+  .modal-painel {
+    animation-name: modal-surge;
+    animation-duration: 0.3s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-painel {
+    animation: modal-fade 0.2s ease-out;
+  }
+}
