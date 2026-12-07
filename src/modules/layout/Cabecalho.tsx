@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Download, Menu, Moon, Sun, X } from 'lucide-react'
+import { Download, Mail, Menu, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
 import { Container, perfil, useTema } from '../../shared'
 import { CuboMontando } from '../cube'
@@ -28,6 +28,7 @@ export function Cabecalho() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+
           {perfil.curriculo && (
             <a
               href={perfil.curriculo}
@@ -39,7 +40,16 @@ export function Cabecalho() {
             </a>
           )}
           <SeletorDeIdioma />
-          <button onClick={alternar} aria-label={tema === 'escuro' ? t('cabecalho.temaClaro') : t('cabecalho.temaEscuro')} className="grid size-10 place-items-center rounded-full text-faixa-apagado hover:text-faixa-texto">
+          {perfil.email && (
+            <a
+              href={`mailto:${perfil.email}`}
+              aria-label={t('cabecalho.email')}
+              title={perfil.email}
+              className="hidden size-10 place-items-center rounded-full text-faixa-apagado hover:text-faixa-texto md:grid"
+            >
+              <Mail className="size-5" aria-hidden />
+            </a>
+          )}          <button onClick={alternar} aria-label={tema === 'escuro' ? t('cabecalho.temaClaro') : t('cabecalho.temaEscuro')} className="grid size-10 place-items-center rounded-full text-faixa-apagado hover:text-faixa-texto">
             {tema === 'escuro' ? <Sun className="size-5" /> : <Moon className="size-5" />}
           </button>
           <button onClick={() => setAberto(!aberto)} aria-expanded={aberto} aria-controls="menu-movel" aria-label={t('cabecalho.menu')} className="grid size-10 place-items-center rounded-full md:hidden">
@@ -54,6 +64,13 @@ export function Cabecalho() {
               {links.map((l) => (
                 <li key={l.href}><a href={l.href} onClick={() => setAberto(false)} className="text-lg">{t(l.chave)}</a></li>
               ))}
+              {perfil.email && (
+                <li>
+                  <a href={`mailto:${perfil.email}`} onClick={() => setAberto(false)} className="inline-flex items-center gap-2 text-lg">
+                    <Mail className="size-4" aria-hidden /> {t('cabecalho.email')}
+                  </a>
+                </li>
+              )}
               {perfil.curriculo && (
                 <li>
                   <a href={perfil.curriculo} download onClick={() => setAberto(false)} className="inline-flex items-center gap-2 text-lg">

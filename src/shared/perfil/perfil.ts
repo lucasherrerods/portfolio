@@ -10,6 +10,6 @@ export const perfil = {
   github: 'https://github.com/lucasherrerods',
   xadrez: { usuario: 'lucasherrerods', url: 'https://www.chess.com/member/lucasherrerods' },
   linkedin: 'https://www.linkedin.com/in/lucasherrero',
-  email: '', // TODO: e-mail público de contato
+  email: 'lucasherrerosilva.lh@gmail.com',
   curriculo: '/curriculo-lucas-herrero.pdf',
 }

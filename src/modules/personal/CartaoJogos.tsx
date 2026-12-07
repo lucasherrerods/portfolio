@@ -16,7 +16,7 @@ export function CartaoJogos() {
         </div>
       </div>
 
-      <ul className="mt-8 grid grid-cols-3 gap-4">
+      <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {jogos.map((j) => (
           <li key={j.nome}>
             <figure className="group">
@@ -27,7 +27,6 @@ export function CartaoJogos() {
                   <div className="grid size-full place-items-center p-3 text-center font-display font-bold text-primaria">{j.nome}</div>
                 )}
               </div>
-              <figcaption className="mt-2 text-sm font-medium">{j.nome}</figcaption>
             </figure>
           </li>
         ))}

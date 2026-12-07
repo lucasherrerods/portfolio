@@ -16,6 +16,7 @@
     "temaClaro": "Usar tema claro",
     "temaEscuro": "Usar tema escuro",
     "baixarCv": "Baixar CV",
+    "email": "Mandar e-mail",
     "idioma": "Idioma"
   },
   "nav": {
@@ -216,9 +217,6 @@
     "titulo": ["Vamos", "conversar?"],
     "texto": "Aberto a oportunidades em desenvolvimento full stack. Respondo todas as mensagens.",
     "aberto": "Aberto a conversar",
-    "email": "E-mail",
-    "copiado": "Copiado",
-    "copiar": "Copiar",
     "mandarEmail": "Mandar e-mail",
     "baixarCv": "Baixar CV",
     "onde": "Onde",

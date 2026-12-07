@@ -22,4 +22,6 @@ export const jogos = [
   { nome: 'Rainbow Six Siege', capa: '/jogos/rainbow-six-siege.jpg' },
   { nome: 'Rocket League', capa: '/jogos/rocket-league.jpg' },
   { nome: 'FIFA', capa: '/jogos/fifa-22.jpg' },
+  { nome: 'GTA V', capa: '/jogos/gta-v.jpg' },
+  { nome: 'Call of Duty: Warzone', capa: '/jogos/cod-warzone.jpg' },
 ]

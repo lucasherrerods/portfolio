@@ -16,6 +16,7 @@
     "temaClaro": "Use light theme",
     "temaEscuro": "Use dark theme",
     "baixarCv": "Download CV (PT)",
+    "email": "Send an e-mail",
     "idioma": "Language"
   },
   "nav": {
@@ -216,9 +217,6 @@
     "titulo": ["Shall we", "talk?"],
     "texto": "Open to full stack development opportunities. I reply to every message.",
     "aberto": "Open to talk",
-    "email": "Email",
-    "copiado": "Copied",
-    "copiar": "Copy",
     "mandarEmail": "Send email",
     "baixarCv": "Download CV (PT)",
     "onde": "Where",
