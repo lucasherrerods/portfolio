@@ -94,19 +94,20 @@
         "chamada": "Bank statement becomes a monthly report.",
         "categoria": "Personal finance",
         "papel": "Author",
-        "resumo": "Reads the statement Banco Inter exports and builds the monthly close: income and expenses, balance, spending by category and investments, in a dashboard and as a PDF. Open to anyone, with no sign-up and no data stored. Built with hexagonal architecture and TDD.",
+        "resumo": "Reads the Inter or Nubank statement and builds the monthly close: what came in, what went out and where the rest went, in a dashboard with charts and as a PDF. Try it with no sign-up and nothing stored, or sign in with Google to keep your history. Built with hexagonal architecture and TDD.",
         "detalhes": [
-          "Banco Inter offers neither a consolidated monthly view nor a statement API for individuals. hds-finance solves this using the file the bank itself exports (.ofx or .csv).",
-          "Each transaction is categorized and the system computes the monthly close: income versus expenses, balance over time, spending by category and investments. The result shows up in a dashboard with charts and also as a PDF (QuestPDF).",
-          "Anyone can use it: just upload the statement, no account needed. The file is processed only in memory while you use it and nothing is saved, neither in a database nor in logs. Close the page and the data is gone. The idea is to handle financial information with minimal collection, as Brazil's data protection law (LGPD) requires, and this is explained on a privacy page.",
-          "Behind the scenes, the same core also powers a personal mode with PostgreSQL and an email report, which I use for my own monthly close."
+          "Banks show the statement but not a consolidated view of the month, and there is no statement API for individuals. hds-finance starts from the file the bank itself exports (.ofx or .csv).",
+          "Each transaction is categorized and the system computes the monthly close: income versus expenses, trends with average and best and worst month, spending by category, investments, budget, recurring items and a projection of how much is left to spend until the end of the month. The result shows up in a dashboard with charts and also as a PDF (QuestPDF).",
+          "There are two modes. In the demo, the statement is processed only in memory and discarded at the end of the request. With an account, sign-in is through Google, data lives in PostgreSQL separated per user, and each person can download or delete everything from the dashboard. A privacy page explains this in plain language.",
+          "For everyday use, an iPhone shortcut logs Apple Pay purchases instantly. When the statement brings the same purchase, it is reconciled automatically. There is also a widget showing how much is left to spend today and a weekly summary."
         ],
         "destaques": [
           "Hexagonal architecture: Domain, Application, Infrastructure and the Api and Cli entry points",
-          "Built with TDD (xUnit and NSubstitute)",
-          "Command-line importer alongside the web interface",
+          "Built with TDD (xUnit, FluentAssertions and NSubstitute)",
+          "Google sign-in with data isolated per account in PostgreSQL",
+          "iPhone shortcut with automatic reconciliation against the statement",
           "React 19 front end with shadcn/ui and Recharts",
-          "No sign-up and no storage: no amount is saved or shows up in logs"
+          "Demo with no sign-up and no storage, and no amounts in logs"
         ]
       },
       "hds-co": {
