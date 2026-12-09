@@ -94,19 +94,20 @@
         "chamada": "Extrato vira fechamento do mês.",
         "categoria": "Finanças pessoais",
         "papel": "Autor",
-        "resumo": "Lê o extrato que o Banco Inter exporta e monta o fechamento do mês: entradas e saídas, saldo, gastos por categoria e investimentos, num painel e em PDF. Aberto a qualquer pessoa, sem cadastro e sem guardar nenhum dado. Feito com arquitetura hexagonal e TDD.",
+        "resumo": "Lê o extrato do Inter ou do Nubank e monta o fechamento do mês: quanto entrou, quanto saiu e para onde foi o resto, num painel com gráficos e em PDF. Dá para testar sem cadastro, sem guardar nada, ou entrar com o Google e manter o histórico. Feito com arquitetura hexagonal e TDD.",
         "detalhes": [
-          "O Banco Inter não oferece uma visão consolidada do mês nem API de extrato para pessoa física. O hds-finance resolve isso a partir do arquivo que o próprio banco exporta (.ofx ou .csv).",
-          "Cada transação é categorizada e o sistema calcula o fechamento: entradas contra saídas, evolução do saldo, gastos por categoria e investimentos. O resultado aparece num painel com gráficos e também sai em PDF (QuestPDF).",
-          "Qualquer pessoa pode usar: é só enviar o extrato, sem criar conta. O arquivo é processado só em memória durante o uso e nada é salvo, nem em banco nem em log. Fechou a página, os dados somem. A ideia é tratar informação financeira com o mínimo de coleta, como pede a LGPD, e isso está explicado numa página de privacidade.",
-          "Por trás, o mesmo núcleo também atende um modo pessoal com PostgreSQL e relatório por e-mail, que uso para o meu próprio fechamento."
+          "Os bancos mostram o extrato, mas não uma visão consolidada do mês, e não há API de extrato para pessoa física. O hds-finance parte do arquivo que o próprio banco exporta (.ofx ou .csv).",
+          "Cada transação é categorizada e o sistema calcula o fechamento: entradas contra saídas, evolução com média e melhor e pior mês, gastos por categoria, investimentos, orçamento, recorrentes e uma projeção de quanto ainda dá para gastar até o fim do mês. O resultado aparece num painel com gráficos e também sai em PDF (QuestPDF).",
+          "Há dois modos. Na demonstração, o extrato é processado só em memória e descartado ao fim da requisição. Com a conta, o login é pelo Google, os dados ficam no PostgreSQL separados por usuário, e cada pessoa pode baixar ou apagar tudo pelo painel. Uma página de privacidade explica isso em linguagem simples.",
+          "Para o dia a dia, um atalho do iPhone lança na hora a compra feita com Apple Pay. Quando o extrato traz a mesma compra, ela é conciliada sozinha. Há também um widget com o quanto ainda dá para gastar hoje e um resumo semanal."
         ],
         "destaques": [
           "Arquitetura hexagonal: Domain, Application, Infrastructure e as entradas Api e Cli",
-          "Desenvolvido com TDD (xUnit e NSubstitute)",
-          "Importador por linha de comando além da interface web",
+          "Desenvolvido com TDD (xUnit, FluentAssertions e NSubstitute)",
+          "Login com Google e dados isolados por conta no PostgreSQL",
+          "Atalho do iPhone com conciliação automática pelo extrato",
           "Front em React 19 com shadcn/ui e Recharts",
-          "Sem cadastro e sem armazenamento: nenhum valor é salvo nem aparece nos logs"
+          "Demonstração sem cadastro e sem armazenamento, e nenhum valor nos logs"
         ]
       },
       "hds-co": {

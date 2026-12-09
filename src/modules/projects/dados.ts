@@ -29,11 +29,11 @@ export const projetos: Projeto[] = [
     slug: 'hds-finance',
     nome: 'hds-finance',
     grupos: ['destaques'],
-    stack: ['.NET', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS'],
+    stack: ['.NET', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'Google OAuth'],
     ano: 2026,
     repositorio: gh('hds-finance'),
     site: 'https://hds-finance.vercel.app',
-    imagem: '/projetos/hds-finance.png',
+    imagem: '/projetos/hds-finance.webp',
   },
   {
     slug: 'hds-co',
